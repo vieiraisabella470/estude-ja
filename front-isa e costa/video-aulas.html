@@ -43,6 +43,13 @@
         .modal-conteudo h2 {
             margin: 0 40px 15px 0;
         }
+
+        .video-link-externo {
+            display: inline-block;
+            margin-top: 12px;
+            color: #45218a;
+            font-weight: 600;
+        }
  
         .modal-fechar {
             position: absolute;
@@ -123,16 +130,18 @@
 
 
             <div class="filtros">
-                <button class="pilula ativa">Todas</button>
-                <button class="pilula">Matemática</button>
-                <button class="pilula">História</button>
-                <button class="pilula">Português</button>
+                <button class="pilula ativa" data-filtro="todos">Todas</button>
+                <button class="pilula" data-filtro="matematica">Matemática</button>
+                <button class="pilula" data-filtro="geometria">Geometria</button>
+                <button class="pilula" data-filtro="funcoes">Funções</button>
+                <button class="pilula" data-filtro="historia">História</button>
+                <button class="pilula" data-filtro="portugues">Português</button>
             </div>
 
 
             <div class="video-grid">
 
-                <div class="video-card" data-video="i7MZpiRht2E" data-titulo="Introdução à álgebra">
+                <div class="video-card" data-video="i7MZpiRht2E" data-titulo="Introdução à álgebra" data-materias="matematica">
     <div class="video-thumb materia-matematica">
         <span class="icone-materia" aria-hidden="true">📐</span>
         <span class="icone-play" aria-hidden="true">▶</span>
@@ -147,32 +156,58 @@
                 </div>
 
 
-                <div class="video-card">
+                <div class="video-card" data-video="jvdd8Cd_EKg" data-titulo="História Antiga: Mesopotâmia" data-materias="historia">
                     <div class="video-thumb materia-historia">
                         <span class="icone-materia" aria-hidden="true">🏛️</span>
                         <span class="icone-play" aria-hidden="true">▶</span>
-                        <span class="duracao">15:45</span>
+                        <span class="duracao">Aula</span>
                     </div>
 
                     <div class="video-info">
                         <h3>História Antiga: Mesopotâmia</h3>
-                        <p class="professor">Profª Ana Moreira</p>
-                        <p class="tempo">🕒 15:45</p>
+                        <p class="professor">Brasil Escola</p>
+                        <p class="tempo">🕒 Aula no YouTube</p>
                     </div>
                 </div>
 
 
-                <div class="video-card">
+                <div class="video-card" data-video="WePSQtUzYvk" data-titulo="Classes gramaticais" data-materias="portugues">
                     <div class="video-thumb materia-portugues">
                         <span class="icone-materia" aria-hidden="true">📖</span>
                         <span class="icone-play" aria-hidden="true">▶</span>
-                        <span class="duracao">10:50</span>
+                        <span class="duracao">Aula</span>
                     </div>
 
                     <div class="video-info">
                         <h3>Gramática Básica</h3>
-                        <p class="professor">Profª Carla Souza</p>
-                        <p class="tempo">🕒 10:50</p>
+                        <p class="professor">Português com Carla Holz</p>
+                        <p class="tempo">🕒 Aula no YouTube</p>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video="QrOdKC5P-wE" data-titulo="Geometria: perímetro e área" data-materias="matematica geometria">
+                    <div class="video-thumb materia-matematica">
+                        <span class="icone-materia" aria-hidden="true">📐</span>
+                        <span class="icone-play" aria-hidden="true">▶</span>
+                        <span class="duracao">Aula</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Geometria: perímetro e área</h3>
+                        <p class="professor">Khan Academy Brasil</p>
+                        <p class="tempo">🕒 Perímetro e área</p>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video="41zuum9JKU4" data-titulo="Função afim: exemplos práticos" data-materias="matematica funcoes">
+                    <div class="video-thumb materia-matematica">
+                        <span class="icone-materia" aria-hidden="true">📈</span>
+                        <span class="icone-play" aria-hidden="true">▶</span>
+                        <span class="duracao">Aula</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Função afim: exemplos práticos</h3>
+                        <p class="professor">Marcos Aba Matemática</p>
+                        <p class="tempo">🕒 Função do 1º grau</p>
                     </div>
                 </div>
 
@@ -191,11 +226,15 @@
                     id="playerVideo"
                     src=""
                     title="Vídeo aula"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowfullscreen>
                 </iframe>
             </div>
+            <a class="video-link-externo" id="abrirNoYoutube" href="#" target="_blank" rel="noopener noreferrer">
+                Se o vídeo não carregar, abra no YouTube ↗
+            </a>
         </div>
     </div>
  
@@ -203,14 +242,31 @@
         const modal = document.getElementById('modalVideo');
         const player = document.getElementById('playerVideo');
         const titulo = document.getElementById('modalTitulo');
+        const linkExterno = document.getElementById('abrirNoYoutube');
  
         // Abre o vídeo ao clicar em qualquer card que tenha data-video
         document.querySelectorAll('.video-card[data-video]').forEach(card => {
             card.addEventListener('click', () => {
                 const id = card.dataset.video;
                 titulo.textContent = card.dataset.titulo;
-                player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+                player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+                linkExterno.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
                 modal.classList.add('aberto');
+            });
+        });
+
+        // Os filtros podem selecionar a matéria inteira ou um dos temas de Matemática.
+        const botoesFiltro = document.querySelectorAll('.filtros [data-filtro]');
+        botoesFiltro.forEach(botao => {
+            botao.addEventListener('click', () => {
+                botoesFiltro.forEach(item => item.classList.remove('ativa'));
+                botao.classList.add('ativa');
+                const filtro = botao.dataset.filtro;
+
+                document.querySelectorAll('.video-grid .video-card').forEach(card => {
+                    const materias = (card.dataset.materias || '').split(/\s+/);
+                    card.style.display = filtro === 'todos' || materias.includes(filtro) ? '' : 'none';
+                });
             });
         });
  

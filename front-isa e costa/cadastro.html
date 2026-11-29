@@ -39,13 +39,13 @@
 
             <div class="campo">
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="6" required>
+                <input type="password" id="senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="10" maxlength="128" required>
                 <p class="mensagem-erro" id="erroSenha"></p>
             </div>
 
             <div class="campo">
                 <label for="confirmarSenha">Confirmar senha</label>
-                <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="6" required>
+                <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="10" maxlength="128" required>
                 <p class="mensagem-erro" id="erroConfirmarSenha"></p>
             </div>
 
@@ -86,7 +86,7 @@
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
         }
 
-        formulario.addEventListener('submit', function (e) {
+        formulario.addEventListener('submit', async function (e) {
             e.preventDefault();
 
             erroNome.textContent = '';
@@ -119,8 +119,8 @@
             if (!senhaValor) {
                 erroSenha.textContent = 'Crie uma senha.';
                 valido = false;
-            } else if (senhaValor.length < 6) {
-                erroSenha.textContent = 'A senha deve ter ao menos 6 caracteres.';
+            } else if (senhaValor.length < 10 || senhaValor.length > 128) {
+                erroSenha.textContent = 'A senha deve ter entre 10 e 128 caracteres.';
                 valido = false;
             }
 
@@ -142,14 +142,24 @@
             botaoCadastrar.disabled = true;
             botaoCadastrar.textContent = 'Criando conta...';
 
-            const conta = window.EstudaJaSession.saveAccount({ name: nomeValor, email: emailValor });
-            window.EstudaJaSession.startSession(conta);
-            status.className = 'status-auth mostrar sucesso';
-            status.textContent = 'Cadastro concluído! Bem-vindo(a), ' + conta.name + '.';
-            botaoCadastrar.textContent = 'Redirecionando...';
-            setTimeout(function () {
-                window.location.href = 'materias.html';
-            }, 700);
+            try {
+                const conta = await window.EstudaJaSession.register({
+                    name: nomeValor,
+                    email: emailValor,
+                    password: senhaValor
+                });
+                status.className = 'status-auth mostrar sucesso';
+                status.textContent = 'Cadastro concluído! Bem-vindo(a), ' + conta.name + '.';
+                botaoCadastrar.textContent = 'Redirecionando...';
+                setTimeout(function () {
+                    window.location.href = 'materias.html';
+                }, 700);
+            } catch (erro) {
+                status.className = 'status-auth mostrar erro';
+                status.textContent = erro.message;
+                botaoCadastrar.disabled = false;
+                botaoCadastrar.textContent = 'Criar conta';
+            }
         });
     </script>
 

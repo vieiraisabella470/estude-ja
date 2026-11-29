@@ -51,6 +51,11 @@ class IntegrationTests(unittest.TestCase):
             self.assertNotIn('Login validado no front-end', page)
         with self.client.open(self.base + '/video-aulas.html') as response:
             self.assertIn('Vídeo Aulas', response.read().decode('utf-8'))
+        with self.client.open(self.base + '/app/login.html') as response:
+            page = response.read().decode('utf-8')
+            self.assertIn('id="formLogin"', page)
+            self.assertIn('src="sessao.js"', page)
+            self.assertNotIn('api.js', page)
     def test_auth_permissions_and_csrf(self):
         self.assertEqual(self.request('content')[0],401)
         csrf=self.account('student')
@@ -98,6 +103,23 @@ class IntegrationTests(unittest.TestCase):
         self.request('plans/toggle',{'id':plan['id']},other)
         with app.database() as db:
             self.assertEqual(db.execute('SELECT done FROM plans WHERE id=?',(plan['id'],)).fetchone()[0],0)
+    def test_frontend_activities_are_seeded_and_results_persist(self):
+        csrf = self.account('front-learner')
+        items = self.request('content')[1]
+        ancient_history = next(item for item in items if item['title'] == 'Atividade: Civilizações Antigas')
+        grammar = next(item for item in items if item['title'] == 'Questões de Gramática Básica')
+        self.assertEqual(len(ancient_history['questions']), 5)
+        self.assertEqual(len(grammar['questions']), 7)
+        self.assertEqual(self.request('answer', {'id':ancient_history['id'],'answers':[0,1,2,1,0]}, csrf), (200, {'score':100}))
+        self.assertEqual(self.request('answer', {'id':grammar['id'],'answers':[0,1,2,1,0,1,1]}, csrf), (200, {'score':100}))
+        saved = self.request('progress')[1]
+        self.assertEqual({item['content_id'] for item in saved}, {ancient_history['id'], grammar['id']})
+    def test_legacy_video_lessons_have_working_youtube_links(self):
+        self.account('video-learner')
+        videos = [item for item in self.request('content')[1] if item['kind'] == 'video']
+        links = {item['title']: item['url'] for item in videos}
+        self.assertEqual(links['Civilizações antigas'], 'https://www.youtube.com/watch?v=jvdd8Cd_EKg')
+        self.assertEqual(links['Gramática básica'], 'https://www.youtube.com/watch?v=WePSQtUzYvk')
     def test_admin_crud_validation(self):
         csrf=self.account('owner')
         with app.database() as db:

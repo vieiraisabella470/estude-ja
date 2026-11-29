@@ -1775,6 +1775,109 @@ body.pagina-auth {
     margin-top: 4px;
 }
 
+.quiz-start {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.quiz-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(620px, calc(100vw - 32px));
+    max-height: min(85vh, 760px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 16px;
+    padding: 28px;
+    color: #333;
+    box-shadow: 0 20px 60px rgba(35, 20, 70, 0.28);
+}
+
+.quiz-dialog[open] {
+    animation: quiz-dialog-entrada 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.quiz-dialog::backdrop {
+    background: rgba(25, 15, 45, 0.62);
+    animation: quiz-fundo-entrada 220ms ease-out both;
+}
+
+@keyframes quiz-dialog-entrada {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes quiz-fundo-entrada {
+    from { background: rgba(25, 15, 45, 0); }
+    to { background: rgba(25, 15, 45, 0.62); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-dialog[open],
+    .quiz-dialog::backdrop {
+        animation: none;
+    }
+}
+
+.quiz-dialog h2 {
+    margin: 0 36px 20px 0;
+    color: #392075;
+}
+
+.quiz-dialog fieldset {
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid #e5e1ed;
+    border-radius: 10px;
+}
+
+.quiz-dialog legend {
+    padding: 0 6px;
+    font-weight: 700;
+}
+
+.quiz-dialog label {
+    display: block;
+    padding: 7px 0;
+    cursor: pointer;
+}
+
+.quiz-dialog form > .botao {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+}
+
+.quiz-resultado {
+    margin-bottom: 0;
+    color: #368c76;
+    font-weight: 700;
+}
+
+.quiz-fechar {
+    position: sticky;
+    float: right;
+    top: 0;
+    border: 0;
+    background: transparent;
+    color: #555;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 /* OBS: o CSS antigo tinha uma regra de celular para o .quiz-grid (1 coluna),
    mas ela vinha ANTES da regra principal e por isso nunca funcionava.
    Para ativar de verdade, tire o comentário do bloco abaixo:

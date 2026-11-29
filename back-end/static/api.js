@@ -162,16 +162,20 @@
   function renderVideos(items) {
     const target = document.querySelector('.video-grid');
     if (!target || !items.length) return;
-    target.innerHTML = items.map(item => `<article class="video-card" data-subject="${escapeHtml(item.subject)}">
+    target.innerHTML = items.map(item => `<article class="video-card" data-subject="${normalizeSubject(item.subject)}">
       <button class="video-thumb content-open" data-id="${item.id}" aria-label="Abrir ${escapeHtml(item.title)}">▶️<span class="duracao">${escapeHtml(item.duration || 'Aula')}</span></button>
       <div class="video-info"><h3>${escapeHtml(item.title)}</h3><p class="professor">${escapeHtml(item.teacher || item.subject)}</p><p class="tempo">🕒 ${escapeHtml(item.duration || 'Disponível')}</p></div></article>`).join('');
+  }
+
+  function normalizeSubject(subject) {
+    return String(subject ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
   function renderActivities(items, quiz) {
     const target = document.querySelector(quiz ? '#gradeQuizzes' : '.lista-itens');
     if (!target || !items.length) return;
     if (quiz) {
-      target.innerHTML = items.map(item => `<article class="quiz-card" data-assunto="${escapeHtml(item.subject.toLowerCase())}">
+      target.innerHTML = items.map(item => `<article class="quiz-card" data-assunto="${normalizeSubject(item.subject)}">
         <div class="quiz-top"><div class="quiz-icone">❓</div><span class="selo facil">Disponível</span></div>
         <p class="assunto">${escapeHtml(item.subject)}</p><h3>${escapeHtml(item.title)}</h3>
         <div class="quiz-meta"><span>📝 ${item.questions.length} perguntas</span></div><button class="botao content-open" data-id="${item.id}">Começar quiz</button></article>`).join('');
@@ -188,6 +192,19 @@
     if (pathname.endsWith('video-aulas.html')) renderVideos(content.filter(item => item.kind === 'video'));
     if (pathname.endsWith('atividades.html')) renderActivities(content.filter(item => item.kind === 'activity'), false);
     if (pathname.endsWith('quizzes.html')) renderActivities(content.filter(item => item.kind === 'quiz'), true);
+    document.addEventListener('click', event => {
+      const filter = event.target.closest('.filtros [data-filtro]');
+      if (!filter) return;
+      const filters = filter.closest('.filtros');
+      filters.querySelectorAll('[data-filtro]').forEach(button => button.classList.remove('ativa'));
+      filter.classList.add('ativa');
+      const selected = normalizeSubject(filter.dataset.filtro);
+      const cards = document.querySelectorAll('.video-grid .video-card, #gradeQuizzes .quiz-card');
+      cards.forEach(card => {
+        const subject = card.dataset.subject || card.dataset.assunto;
+        card.style.display = selected === 'todos' || subject === selected ? '' : 'none';
+      });
+    });
     document.addEventListener('click', event => {
       const trigger = event.target.closest('.content-open');
       if (!trigger) return;

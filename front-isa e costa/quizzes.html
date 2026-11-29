@@ -58,6 +58,8 @@
             <div class="filtros">
                 <button class="pilula ativa" data-filtro="todos">Todos</button>
                 <button class="pilula" data-filtro="matematica">Matemática</button>
+                <button class="pilula" data-filtro="geometria">Geometria</button>
+                <button class="pilula" data-filtro="funcoes">Funções</button>
                 <button class="pilula" data-filtro="portugues">Português</button>
                 <button class="pilula" data-filtro="ciencias">Ciências</button>
                 <button class="pilula" data-filtro="historia">História</button>
@@ -67,7 +69,7 @@
 
             <div class="quiz-grid" id="gradeQuizzes">
 
-                <div class="quiz-card" data-assunto="matematica">
+                <div class="quiz-card" data-assunto="matematica" data-quiz="fracoes">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo facil">Fácil</span>
@@ -75,13 +77,13 @@
                     <p class="assunto">Matemática</p>
                     <h3>Frações</h3>
                     <div class="quiz-meta">
-                        <span>📝 10 perguntas</span>
-                        <span>⏱ 12 min</span>
+                        <span>📝 4 perguntas</span>
+                        <span>⏱ 5 min</span>
                     </div>
-                    <a href="#" class="botao">Começar quiz</a>
+                    <button type="button" class="botao quiz-start">Começar quiz</button>
                 </div>
 
-                <div class="quiz-card" data-assunto="portugues">
+                <div class="quiz-card" data-assunto="portugues" data-quiz="interpretacao">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo medio">Médio</span>
@@ -89,13 +91,13 @@
                     <p class="assunto">Português</p>
                     <h3>Interpretação de Texto</h3>
                     <div class="quiz-meta">
-                        <span>📝 12 perguntas</span>
-                        <span>⏱ 15 min</span>
+                        <span>📝 3 perguntas</span>
+                        <span>⏱ 4 min</span>
                     </div>
-                    <a href="#" class="botao verde">Começar quiz</a>
+                    <button type="button" class="botao verde quiz-start">Começar quiz</button>
                 </div>
 
-                <div class="quiz-card" data-assunto="ciencias">
+                <div class="quiz-card" data-assunto="ciencias" data-quiz="sistema-solar">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo facil">Fácil</span>
@@ -103,13 +105,13 @@
                     <p class="assunto">Ciências</p>
                     <h3>Sistema Solar</h3>
                     <div class="quiz-meta">
-                        <span>📝 8 perguntas</span>
-                        <span>⏱ 10 min</span>
+                        <span>📝 4 perguntas</span>
+                        <span>⏱ 5 min</span>
                     </div>
-                    <a href="#" class="botao">Começar quiz</a>
+                    <button type="button" class="botao quiz-start">Começar quiz</button>
                 </div>
 
-                <div class="quiz-card" data-assunto="historia">
+                <div class="quiz-card" data-assunto="historia" data-quiz="brasil-colonia">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo dificil">Difícil</span>
@@ -117,13 +119,13 @@
                     <p class="assunto">História</p>
                     <h3>Brasil Colônia</h3>
                     <div class="quiz-meta">
-                        <span>📝 15 perguntas</span>
-                        <span>⏱ 18 min</span>
+                        <span>📝 4 perguntas</span>
+                        <span>⏱ 5 min</span>
                     </div>
-                    <a href="#" class="botao verde">Começar quiz</a>
+                    <button type="button" class="botao verde quiz-start">Começar quiz</button>
                 </div>
 
-                <div class="quiz-card" data-assunto="matematica">
+                <div class="quiz-card" data-assunto="matematica" data-quiz="equacoes">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo medio">Médio</span>
@@ -131,13 +133,13 @@
                     <p class="assunto">Matemática</p>
                     <h3>Equações do 1º grau</h3>
                     <div class="quiz-meta">
-                        <span>📝 10 perguntas</span>
-                        <span>⏱ 14 min</span>
+                        <span>📝 4 perguntas</span>
+                        <span>⏱ 5 min</span>
                     </div>
-                    <a href="#" class="botao">Começar quiz</a>
+                    <button type="button" class="botao quiz-start">Começar quiz</button>
                 </div>
 
-                <div class="quiz-card" data-assunto="geografia">
+                <div class="quiz-card" data-assunto="geografia" data-quiz="continentes">
                     <div class="quiz-top">
                         <div class="quiz-icone">❓</div>
                         <span class="selo facil">Fácil</span>
@@ -145,36 +147,199 @@
                     <p class="assunto">Geografia</p>
                     <h3>Continentes e Oceanos</h3>
                     <div class="quiz-meta">
-                        <span>📝 10 perguntas</span>
-                        <span>⏱ 11 min</span>
+                        <span>📝 4 perguntas</span>
+                        <span>⏱ 5 min</span>
                     </div>
-                    <a href="#" class="botao verde">Começar quiz</a>
+                    <button type="button" class="botao verde quiz-start">Começar quiz</button>
+                </div>
+
+                <div class="quiz-card" data-assunto="matematica geometria" data-quiz="geometria">
+                    <div class="quiz-top">
+                        <div class="quiz-icone">📐</div>
+                        <span class="selo facil">Fácil</span>
+                    </div>
+                    <p class="assunto">Matemática · Geometria</p>
+                    <h3>Geometria plana</h3>
+                    <div class="quiz-meta">
+                        <span>📝 5 perguntas</span>
+                        <span>⏱ 6 min</span>
+                    </div>
+                    <button type="button" class="botao verde quiz-start">Começar quiz</button>
+                </div>
+
+                <div class="quiz-card" data-assunto="matematica funcoes" data-quiz="funcoes">
+                    <div class="quiz-top">
+                        <div class="quiz-icone">📈</div>
+                        <span class="selo medio">Médio</span>
+                    </div>
+                    <p class="assunto">Matemática · Funções</p>
+                    <h3>Função afim</h3>
+                    <div class="quiz-meta">
+                        <span>📝 5 perguntas</span>
+                        <span>⏱ 6 min</span>
+                    </div>
+                    <button type="button" class="botao quiz-start">Começar quiz</button>
                 </div>
 
             </div>
+
+            <dialog class="quiz-dialog" id="quizDialog" aria-labelledby="quizTitulo">
+                <button type="button" class="quiz-fechar" id="fecharQuiz" aria-label="Fechar quiz">×</button>
+                <h2 id="quizTitulo"></h2>
+                <form id="quizForm"></form>
+                <p id="quizResultado" class="quiz-resultado" aria-live="polite"></p>
+            </dialog>
 
         </section>
 
     </main>
 
     <script>
-        // Filtro simples de quizzes por matéria (só front-end, sem back-end)
-        const botoesFiltro = document.querySelectorAll('.filtros .pilula');
-        const cards = document.querySelectorAll('#gradeQuizzes .quiz-card');
+        const quizBank = {
+            fracoes: {
+                title: 'Frações', questions: [
+                    { prompt: 'Qual fração é equivalente a 1/2?', options: ['2/4', '2/3', '3/5'], answer: 0 },
+                    { prompt: 'Qual é maior: 3/4 ou 1/2?', options: ['1/2', '3/4', 'São iguais'], answer: 1 },
+                    { prompt: 'Quanto é 1/4 + 1/4?', options: ['1/2', '2/8', '1/4'], answer: 0 },
+                    { prompt: 'Qual é a forma simplificada de 2/6?', options: ['1/3', '1/2', '2/3'], answer: 0 }
+                ]
+            },
+            interpretacao: {
+                title: 'Interpretação de texto', questions: [
+                    { prompt: '“No sábado, Luiza levou um livro ao parque. Enquanto esperava a irmã, leu três capítulos.” Onde Luiza estava?', options: ['Na escola', 'No parque', 'Em casa'], answer: 1 },
+                    { prompt: 'Por que Luiza leu os capítulos?', options: ['Enquanto esperava a irmã', 'Durante a aula', 'Antes de dormir'], answer: 0 },
+                    { prompt: 'Qual informação aparece no texto?', options: ['Luiza terminou o livro', 'Luiza leu três capítulos', 'A irmã levou o livro'], answer: 1 }
+                ]
+            },
+            'sistema-solar': {
+                title: 'Sistema Solar', questions: [
+                    { prompt: 'Qual estrela está no centro do Sistema Solar?', options: ['Lua', 'Sol', 'Sirius'], answer: 1 },
+                    { prompt: 'Quantos planetas existem no Sistema Solar?', options: ['7', '8', '9'], answer: 1 },
+                    { prompt: 'Qual planeta é conhecido como planeta vermelho?', options: ['Marte', 'Vênus', 'Saturno'], answer: 0 },
+                    { prompt: 'Qual é o planeta em que vivemos?', options: ['Terra', 'Júpiter', 'Mercúrio'], answer: 0 }
+                ]
+            },
+            'brasil-colonia': {
+                title: 'Brasil Colônia', questions: [
+                    { prompt: 'Em que ano os portugueses chegaram ao território que hoje é o Brasil?', options: ['1500', '1600', '1822'], answer: 0 },
+                    { prompt: 'Qual produto teve grande importância nos engenhos coloniais?', options: ['Cana-de-açúcar', 'Café', 'Borracha'], answer: 0 },
+                    { prompt: 'Qual era uma função dos jesuítas na colônia?', options: ['Atuação missionária e educação religiosa', 'Administrar as minas de ouro', 'Comandar a frota portuguesa'], answer: 0 },
+                    { prompt: 'Qual era a principal mão de obra forçada nos engenhos?', options: ['Pessoas africanas escravizadas', 'Trabalhadores assalariados europeus', 'Imigrantes asiáticos'], answer: 0 }
+                ]
+            },
+            equacoes: {
+                title: 'Equações do 1º grau', questions: [
+                    { prompt: 'Resolva: 2x + 3 = 11.', options: ['x = 4', 'x = 7', 'x = 14'], answer: 0 },
+                    { prompt: 'Resolva: 5x = 20.', options: ['x = 4', 'x = 5', 'x = 15'], answer: 0 },
+                    { prompt: 'Resolva: x - 7 = 2.', options: ['x = 5', 'x = 9', 'x = 14'], answer: 1 },
+                    { prompt: 'Resolva: x/3 = 5.', options: ['x = 8', 'x = 15', 'x = 2'], answer: 1 }
+                ]
+            },
+            continentes: {
+                title: 'Continentes e oceanos', questions: [
+                    { prompt: 'Em qual continente fica o Brasil?', options: ['América do Sul', 'Europa', 'África'], answer: 0 },
+                    { prompt: 'Qual é o maior continente em área?', options: ['Ásia', 'Oceania', 'Europa'], answer: 0 },
+                    { prompt: 'Qual oceano banha o litoral brasileiro?', options: ['Índico', 'Atlântico', 'Glacial Ártico'], answer: 1 },
+                    { prompt: 'Qual continente fica ao sul da Europa, separado pelo mar Mediterrâneo?', options: ['África', 'América', 'Oceania'], answer: 0 }
+                ]
+            },
+            geometria: {
+                title: 'Geometria plana', questions: [
+                    { prompt: 'Qual é a área de um retângulo com base 6 cm e altura 4 cm?', options: ['10 cm²', '20 cm²', '24 cm²'], answer: 2 },
+                    { prompt: 'Qual é o perímetro de um retângulo de lados 6 cm e 4 cm?', options: ['10 cm', '20 cm', '24 cm'], answer: 1 },
+                    { prompt: 'Um triângulo retângulo tem catetos 3 e 4. Quanto mede a hipotenusa?', options: ['5', '6', '7'], answer: 0 },
+                    { prompt: 'Qual é a área de um triângulo com base 10 cm e altura 6 cm?', options: ['30 cm²', '60 cm²', '16 cm²'], answer: 0 },
+                    { prompt: 'Qual é o perímetro de um quadrado com lado de 5 cm?', options: ['10 cm', '20 cm', '25 cm'], answer: 1 }
+                ]
+            },
+            funcoes: {
+                title: 'Função afim', questions: [
+                    { prompt: 'Se f(x) = 2x + 1, quanto vale f(3)?', options: ['6', '7', '8'], answer: 1 },
+                    { prompt: 'Em f(x) = 3x + 2, qual é o valor inicial f(0)?', options: ['0', '2', '3'], answer: 1 },
+                    { prompt: 'A função f(x) = -2x + 5 é:', options: ['Crescente', 'Decrescente', 'Constante'], answer: 1 },
+                    { prompt: 'Qual é a raiz de f(x) = x + 4?', options: ['-4', '0', '4'], answer: 0 },
+                    { prompt: 'Qual é o formato do gráfico de uma função afim?', options: ['Uma reta', 'Uma circunferência', 'Uma parábola'], answer: 0 }
+                ]
+            }
+        };
+
+        const botoesFiltro = document.querySelectorAll('.filtros [data-filtro]');
+        const cardsQuiz = document.querySelectorAll('#gradeQuizzes .quiz-card');
+        const quizDialog = document.getElementById('quizDialog');
+        const quizForm = document.getElementById('quizForm');
+        const quizTitulo = document.getElementById('quizTitulo');
+        const quizResultado = document.getElementById('quizResultado');
+        let quizAtual = null;
 
         botoesFiltro.forEach(botao => {
             botao.addEventListener('click', () => {
-                botoesFiltro.forEach(b => b.classList.remove('ativa'));
+                botoesFiltro.forEach(item => item.classList.remove('ativa'));
                 botao.classList.add('ativa');
-
                 const filtro = botao.dataset.filtro;
-
-                cards.forEach(card => {
-                    const mostrar = filtro === 'todos' || card.dataset.assunto === filtro;
-                    card.style.display = mostrar ? '' : 'none';
+                cardsQuiz.forEach(card => {
+                    const assuntos = card.dataset.assunto.split(/\s+/);
+                    card.style.display = filtro === 'todos' || assuntos.includes(filtro) ? '' : 'none';
                 });
             });
         });
+
+        document.querySelectorAll('.quiz-start').forEach(botao => {
+            botao.addEventListener('click', () => abrirQuiz(botao.closest('.quiz-card').dataset.quiz));
+        });
+
+        function abrirQuiz(id) {
+            quizAtual = quizBank[id];
+            quizTitulo.textContent = quizAtual.title;
+            quizResultado.textContent = '';
+            quizForm.replaceChildren();
+
+            quizAtual.questions.forEach((question, index) => {
+                const fieldset = document.createElement('fieldset');
+                const legend = document.createElement('legend');
+                legend.textContent = `${index + 1}. ${question.prompt}`;
+                fieldset.appendChild(legend);
+                question.options.forEach((option, optionIndex) => {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `questao-${index}`;
+                    input.value = optionIndex;
+                    input.required = true;
+                    label.append(input, ` ${option}`);
+                    fieldset.appendChild(label);
+                });
+                quizForm.appendChild(fieldset);
+            });
+
+            const enviar = document.createElement('button');
+            enviar.type = 'submit';
+            enviar.className = 'botao verde';
+            enviar.textContent = 'Ver resultado';
+            quizForm.appendChild(enviar);
+            quizDialog.showModal();
+        }
+
+        quizForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const respostas = new FormData(quizForm);
+            const respostasNumericas = quizAtual.questions.map((_, index) => Number(respostas.get(`questao-${index}`)));
+            const acertos = quizAtual.questions.reduce((total, question, index) =>
+                total + (respostasNumericas[index] === question.answer ? 1 : 0), 0);
+            const percentual = Math.round(acertos / quizAtual.questions.length * 100);
+            const enviar = quizForm.querySelector('button[type="submit"]');
+            enviar.disabled = true;
+            quizResultado.textContent = `Resultado: ${acertos} de ${quizAtual.questions.length} acertos (${percentual}%). Salvando...`;
+            try {
+                const resultado = await window.EstudaJaSession.saveQuizResult(quizAtual.title, respostasNumericas);
+                quizResultado.textContent = `Resultado: ${acertos} de ${quizAtual.questions.length} acertos (${percentual}%). Nota salva: ${resultado.score}%.`;
+            } catch (erro) {
+                quizResultado.textContent = `Resultado: ${acertos} de ${quizAtual.questions.length} acertos (${percentual}%). Não foi salvo no banco: ${erro.message}`;
+            } finally {
+                enviar.disabled = false;
+            }
+        });
+
+        document.getElementById('fecharQuiz').addEventListener('click', () => quizDialog.close());
     </script>
 
 </body>

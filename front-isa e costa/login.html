@@ -64,7 +64,7 @@
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
         }
 
-        formulario.addEventListener('submit', function (e) {
+        formulario.addEventListener('submit', async function (e) {
             e.preventDefault();
 
             erroEmail.textContent = '';
@@ -87,9 +87,6 @@
             if (!senhaValor) {
                 erroSenha.textContent = 'Informe sua senha.';
                 valido = false;
-            } else if (senhaValor.length < 6) {
-                erroSenha.textContent = 'A senha deve ter ao menos 6 caracteres.';
-                valido = false;
             }
 
             if (!valido) return;
@@ -97,22 +94,20 @@
             botaoEntrar.disabled = true;
             botaoEntrar.textContent = 'Entrando...';
 
-            const conta = window.EstudaJaSession.account();
-            if (!conta || conta.email !== emailValor.toLowerCase()) {
+            try {
+                const conta = await window.EstudaJaSession.login({ email: emailValor, password: senhaValor });
+                status.className = 'status-auth mostrar sucesso';
+                status.textContent = 'Bem-vindo(a), ' + conta.name + '! Redirecionando...';
+                botaoEntrar.textContent = 'Redirecionando...';
+                setTimeout(function () {
+                    window.location.href = 'materias.html';
+                }, 700);
+            } catch (erro) {
                 status.className = 'status-auth mostrar erro';
-                status.textContent = 'Não encontramos esse cadastro neste navegador. Crie uma conta para continuar.';
+                status.textContent = erro.message;
                 botaoEntrar.disabled = false;
                 botaoEntrar.textContent = 'Entrar';
-                return;
             }
-
-            window.EstudaJaSession.startSession(conta);
-            status.className = 'status-auth mostrar sucesso';
-            status.textContent = 'Bem-vindo(a), ' + conta.name + '! Redirecionando...';
-            botaoEntrar.textContent = 'Redirecionando...';
-            setTimeout(function () {
-                window.location.href = 'materias.html';
-            }, 700);
         });
     </script>
 

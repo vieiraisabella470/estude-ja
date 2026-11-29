@@ -22,7 +22,7 @@
         </div>
 
         <h1 class="auth-titulo">Esqueceu a senha?</h1>
-        <p class="auth-subtitulo">Digite seu e-mail e enviaremos um link para você criar uma nova senha.</p>
+        <p class="auth-subtitulo">A recuperação por e-mail não está habilitada. Peça ao responsável pelo Estuda Já para redefinir sua senha.</p>
 
         <form id="formRecuperar" novalidate>
 
@@ -32,7 +32,7 @@
                 <p class="mensagem-erro" id="erroEmail"></p>
             </div>
 
-            <button type="submit" class="botao verde botao-auth" id="botaoEnviar">Enviar link de recuperação</button>
+            <button type="submit" class="botao verde botao-auth" id="botaoEnviar">Ver instruções</button>
 
             <div class="status-auth" id="statusRecuperar"></div>
 
@@ -72,17 +72,8 @@
                 return;
             }
 
-            botaoEnviar.disabled = true;
-            botaoEnviar.textContent = 'Enviando...';
-
-            // Aqui é só a validação do front-end. Quando o back-end
-            // estiver pronto, troque este trecho pelo envio real do e-mail.
-            setTimeout(function () {
-                botaoEnviar.disabled = false;
-                botaoEnviar.textContent = 'Enviar link de recuperação';
-                status.className = 'status-auth mostrar sucesso';
-                status.textContent = 'Se esse e-mail existir, enviaremos um link de recuperação em instantes.';
-            }, 700);
+            status.className = 'status-auth mostrar erro';
+            status.textContent = 'Não enviamos e-mails de recuperação. Entre em contato com o responsável pelo site para redefinir a senha.';
         });
     </script>
 

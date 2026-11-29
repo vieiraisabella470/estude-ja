@@ -104,7 +104,7 @@
                         </div>
                     </div>
 
-                    <a href="#" class="botao verde">Continuar</a>
+                    <a href="#" class="botao verde" id="btnResolverCivilizacoes">Continuar</a>
                 </div>
 
 
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <a href="#" class="botao">Resolver</a>
+                    <a href="#" class="botao" id="btnResolverGramatica">Resolver</a>
                 </div>
 
             </div>
@@ -136,9 +136,9 @@
                 <div class="ativ-cabecalho">
                     <div class="ativ-icone">📋</div>
                     <div>
-                        <h2>Atividade: Álgebra I</h2>
-                        <p>Questões do ENEM – Funções e Expressões Algébricas</p>
-                        <p class="meta">📖 8 questões</p>
+                        <h2 id="atividadeTitulo">Atividade: Álgebra I</h2>
+                        <p id="atividadeDescricao">Questões do ENEM – Funções e Expressões Algébricas</p>
+                        <p class="meta">📖 <span id="atividadeQuantidade">8</span> questões</p>
                     </div>
                 </div>
 
@@ -193,6 +193,7 @@
                 </div>
 
                 <div class="res-lista" id="resLista"></div>
+                <p class="status-auth" id="resSalvamento" aria-live="polite"></p>
 
                 <div class="res-botoes">
                     <button class="botao verde" id="btnRefazer">Refazer atividade</button>
@@ -210,71 +211,109 @@
         // ---------- DADOS DA ATIVIDADE ----------
         // Para as questões 3, 4 e 6 (que dependem de gráfico), coloque o caminho
         // da imagem em "imagem", por exemplo: "img/questao3.png"
-        const questoes = [
+        const questoesAlgebra = [
             {
-                fonte: "ENEM 2018 – Questão 147",
-                enunciado: "Uma empresa possui um contrato de empréstimo dividido em 60 parcelas mensais de R$ 820,00. O cliente deseja antecipar algumas parcelas e precisa determinar qual parcela poderá ser antecipada junto com a 30ª parcela, considerando a taxa de juros estabelecida no contrato.",
-                pergunta: "",
+                fonte: "Expressões algébricas",
+                enunciado: "Uma expressão algébrica permite calcular um valor a partir de uma variável.",
+                pergunta: "Se x = 3, quanto vale 2x + 5?",
                 imagem: "",
-                alternativas: ["56ª parcela", "55ª parcela", "52ª parcela", "51ª parcela", "45ª parcela"]
+                alternativas: ["8", "9", "11", "12", "15"]
             },
             {
-                fonte: "ENEM 2019 – Questão 168",
-                enunciado: "Uma empresa possui um gerente que recebe R$ 1.000,00 por semana. Além dele, trabalham na empresa funcionários diaristas, que trabalham dois dias por semana e recebem R$ 80,00 por dia.",
-                pergunta: "Considerando X como a quantidade total de funcionários e Y como o valor gasto semanalmente pela empresa com esses funcionários, qual expressão representa essa situação?",
+                fonte: "Função afim",
+                enunciado: "Uma função afim pode ser escrita na forma f(x) = ax + b.",
+                pergunta: "Se f(x) = 3x + 2, qual é o valor de f(4)?",
                 imagem: "",
-                alternativas: ["Y = 80X + 920", "Y = 80X + 1 000", "Y = 80X + 1 080", "Y = 160X + 840", "Y = 160X + 1 000"]
+                alternativas: ["10", "12", "13", "14", "16"]
             },
             {
-                fonte: "ENEM 2020 – Questão 175",
-                enunciado: "Uma empresa analisa sua situação financeira comparando a receita obtida com a venda de seus produtos e o custo de produção. O lucro da empresa é determinado pela diferença entre a receita e o custo.",
-                pergunta: "A partir dos gráficos apresentados, qual gráfico representa corretamente o lucro em função da quantidade produzida?",
+                fonte: "Equação do 2º grau",
+                enunciado: "Uma equação do 2º grau pode ter duas raízes reais.",
+                pergunta: "Quais são as raízes de x² - 5x + 6 = 0?",
                 imagem: "",
-                alternativas: ["Gráfico A", "Gráfico B", "Gráfico C", "Gráfico D", "Gráfico E"]
+                alternativas: ["2 e 3", "1 e 6", "-2 e -3", "0 e 6", "2 e 5"]
             },
             {
-                fonte: "ENEM 2021 – Questão 156",
-                enunciado: "Uma massa presa a uma mola realiza um movimento periódico. A posição da massa em relação ao tempo pode ser representada por uma função trigonométrica.",
-                pergunta: "Considerando o gráfico apresentado, qual expressão representa esse movimento?",
+                fonte: "Valor de uma função",
+                enunciado: "Para encontrar o valor de uma função, substituímos x pelo número indicado.",
+                pergunta: "Se f(x) = 3x - 1, quanto vale f(2)?",
                 imagem: "",
-                alternativas: ["−3 cos(2t)", "−3 sen(2t)", "3 cos(2t)", "−6 cos(2t)", "6 sen(2t)"]
+                alternativas: ["5", "4", "3", "2", "1"]
             },
             {
-                fonte: "ENEM 2022 – Questão 158",
-                enunciado: "Uma situação relacionada à quantidade de pessoas infectadas é representada por uma função quadrática: p(t) = −t² + 10t + 24",
-                pergunta: "A partir dessa função, em qual período ocorre o momento em que a quantidade de pessoas infectadas atinge seu maior valor?",
+                fonte: "Função crescente ou decrescente",
+                enunciado: "Na função afim f(x) = ax + b, o sinal do coeficiente a indica o sentido de variação.",
+                pergunta: "A função f(x) = -2x + 5 é: ",
                 imagem: "",
-                alternativas: ["I", "II", "III", "IV", "V"]
+                alternativas: ["Crescente", "Constante", "Decrescente", "Quadrática", "Sem raiz"]
             },
             {
-                fonte: "ENEM 2022 – Questão 162",
-                enunciado: "Uma loja estabeleceu uma meta de vendas de R$ 77.000,00 em determinado período. O gráfico apresenta a evolução das vendas de diferentes setores da loja.",
-                pergunta: "Considerando a variação apresentada no gráfico, qual valor ainda falta para que a loja alcance sua meta?",
+                fonte: "Sistemas de equações",
+                enunciado: "Considere o sistema x + y = 10 e x - y = 2.",
+                pergunta: "Qual par (x, y) resolve o sistema?",
                 imagem: "",
-                alternativas: ["R$ 5.000,00", "R$ 7.000,00", "R$ 11.000,00", "R$ 18.000,00", "R$ 29.000,00"]
+                alternativas: ["(4, 6)", "(5, 5)", "(6, 4)", "(8, 2)", "(10, 2)"]
             },
             {
-                fonte: "ENEM 2023 – Questão 161",
-                enunciado: "Uma loja oferece um produto para pagamento à vista ou financiado em três parcelas. No financiamento, o preço do produto sofre um acréscimo e é dividido em três parcelas iguais.",
-                pergunta: "Considerando o sistema de juros compostos, qual é a taxa mensal de juros utilizada no financiamento?",
+                fonte: "Porcentagem",
+                enunciado: "Para calcular uma porcentagem, transformamos o percentual em uma fração de denominador 100.",
+                pergunta: "Quanto é 20% de R$ 175,00?",
                 imagem: "",
-                alternativas: ["6,7%", "10%", "20%", "21,5%", "23,3%"]
+                alternativas: ["R$ 20,00", "R$ 25,00", "R$ 30,00", "R$ 35,00", "R$ 40,00"]
             },
             {
-                fonte: "ENEM 2024 – Questão 143",
-                enunciado: "A escala Richter é utilizada para medir a magnitude de terremotos. A relação entre a magnitude de um terremoto e a energia liberada pode ser representada por uma expressão logarítmica.",
-                pergunta: "Considerando os dados apresentados, qual é a magnitude do segundo terremoto?",
+                fonte: "Fatoração",
+                enunciado: "A diferença entre dois quadrados pode ser fatorada usando uma identidade algébrica.",
+                pergunta: "Qual é a fatoração de x² - 16?",
                 imagem: "",
-                alternativas: ["5,4", "6,2", "7,6", "8,2", "8,4"]
+                alternativas: ["(x - 8)(x + 2)", "(x - 4)²", "(x - 4)(x + 4)", "(x + 16)(x - 1)", "(x - 2)(x + 8)"]
             }
         ];
 
         // Gabarito: NÃO aparece em nenhum lugar da tela, só é usado para corrigir.
-        const gabarito = ["C", "D", "A", "A", "C", "C", "D", "C"];
+        const gabaritoAlgebra = ["C", "D", "A", "A", "C", "C", "D", "C"];
         const letras = ["A", "B", "C", "D", "E"];
+
+        const atividadesDisponiveis = {
+            algebra: {
+                titulo: "Lista de Exercícios de Álgebra I",
+                descricao: "Questões do ENEM – Funções e Expressões Algébricas",
+                questoes: questoesAlgebra,
+                gabarito: gabaritoAlgebra
+            },
+            civilizacoes: {
+                titulo: "Atividade: Civilizações Antigas",
+                descricao: "Egito Antigo e Mesopotâmia",
+                questoes: [
+                    { fonte: "História Antiga", enunciado: "A agricultura foi essencial para o desenvolvimento de várias sociedades antigas.", pergunta: "Qual rio favoreceu a agricultura no Egito Antigo?", imagem: "", alternativas: ["Rio Nilo", "Rio Danúbio", "Rio Tâmisa", "Rio Sena", "Rio Tigre"] },
+                    { fonte: "Mesopotâmia", enunciado: "O nome Mesopotâmia está relacionado à localização da região.", pergunta: "Entre quais rios ficava essa antiga região?", imagem: "", alternativas: ["Nilo e Jordão", "Tigre e Eufrates", "Indo e Ganges", "Tâmisa e Sena", "Danúbio e Reno"] },
+                    { fonte: "Mesopotâmia", enunciado: "Os povos mesopotâmicos desenvolveram formas de registrar informações.", pergunta: "Como é chamada a escrita feita em placas de argila com sinais em forma de cunha?", imagem: "", alternativas: ["Hieroglífica", "Latina", "Cuneiforme", "Gótica", "Alfabética"] },
+                    { fonte: "Egito Antigo", enunciado: "O Egito Antigo era governado por um líder que reunia poderes políticos e religiosos.", pergunta: "Qual era o título desse governante?", imagem: "", alternativas: ["Cônsul", "Faraó", "Senador", "Imperador romano", "Arconte"] },
+                    { fonte: "Egito Antigo", enunciado: "As pirâmides são algumas das construções mais conhecidas da Antiguidade.", pergunta: "Qual era uma de suas principais funções?", imagem: "", alternativas: ["Servir como túmulos reais", "Armazenar navios", "Proteger plantações", "Ser um mercado", "Marcar fronteiras marítimas"] }
+                ],
+                gabarito: ["A", "B", "C", "B", "A"]
+            },
+            gramatica: {
+                titulo: "Questões de Gramática Básica",
+                descricao: "Classes de palavras, concordância e pontuação",
+                questoes: [
+                    { fonte: "Classes de palavras", enunciado: "Leia: “A menina leu um livro.”", pergunta: "Qual alternativa é um substantivo da frase?", imagem: "", alternativas: ["menina", "leu", "rapidamente", "bonito", "para"] },
+                    { fonte: "Verbos", enunciado: "Verbos podem indicar ações, estados ou fenômenos.", pergunta: "Qual palavra é um verbo no infinitivo?", imagem: "", alternativas: ["cadeira", "correr", "azul", "ontem", "feliz"] },
+                    { fonte: "Adjetivos", enunciado: "Adjetivos caracterizam ou atribuem uma qualidade a um substantivo.", pergunta: "Em “O aluno dedicado estudou”, qual palavra é um adjetivo?", imagem: "", alternativas: ["aluno", "estudou", "dedicado", "o", "ontem"] },
+                    { fonte: "Concordância", enunciado: "A forma do verbo deve concordar com o sujeito da oração.", pergunta: "Qual frase apresenta concordância verbal adequada?", imagem: "", alternativas: ["As menina estudam cedo.", "As meninas estudam cedo.", "A meninas estuda cedo.", "As meninas estuda cedo.", "Meninas estuda cedo."] },
+                    { fonte: "Pronomes", enunciado: "Pronomes podem retomar pessoas ou termos já citados.", pergunta: "Qual pronome completa a frase: “Marina levou o caderno. ___ estudou na biblioteca.”?", imagem: "", alternativas: ["Ela", "Nós", "Eles", "Vós", "Tu"] },
+                    { fonte: "Pontuação", enunciado: "A pontuação ajuda a indicar a intenção de uma frase.", pergunta: "Qual sinal encerra uma pergunta direta?", imagem: "", alternativas: ["Ponto final", "Ponto de interrogação", "Vírgula", "Dois-pontos", "Ponto e vírgula"] },
+                    { fonte: "Artigos", enunciado: "Artigos acompanham substantivos e indicam gênero e número.", pergunta: "Na frase “O gato dormiu”, qual palavra é artigo?", imagem: "", alternativas: ["gato", "O", "dormiu", "nenhuma", "A frase não tem artigo"] }
+                ],
+                gabarito: ["A", "B", "C", "B", "A", "B", "B"]
+            }
+        };
 
         let atual = 0;
         let respostas = [];
+        let questoes = atividadesDisponiveis.algebra.questoes;
+        let gabarito = atividadesDisponiveis.algebra.gabarito;
+        let atividadeAtual = atividadesDisponiveis.algebra;
 
         // ---------- ELEMENTOS DA PÁGINA ----------
         const telaLista = document.getElementById("telaLista");
@@ -301,7 +340,13 @@
             window.scrollTo(0, 0);
         }
 
-        function iniciarAtividade() {
+        function iniciarAtividade(tipo = "algebra") {
+            atividadeAtual = atividadesDisponiveis[tipo];
+            questoes = atividadeAtual.questoes;
+            gabarito = atividadeAtual.gabarito;
+            document.getElementById("atividadeTitulo").textContent = atividadeAtual.titulo;
+            document.getElementById("atividadeDescricao").textContent = atividadeAtual.descricao;
+            document.getElementById("atividadeQuantidade").textContent = questoes.length;
             atual = 0;
             respostas = new Array(questoes.length).fill(null);
             mostrarTela(telaQuestoes);
@@ -387,8 +432,8 @@
         function finalizar() {
             const semResposta = respostas.filter(function (r) { return r === null; }).length;
             if (semResposta > 0) {
-                const continuar = confirm("Você ainda tem " + semResposta + " questão(ões) sem resposta. Deseja finalizar mesmo assim?");
-                if (!continuar) return;
+                alert("Responda às " + semResposta + " questão(ões) restantes antes de finalizar para salvar seu resultado.");
+                return;
             }
             mostrarResultado();
         }
@@ -414,14 +459,40 @@
 
             document.getElementById("resAcertos").textContent = acertos + " / " + questoes.length;
             document.getElementById("resPorcentagem").textContent = Math.round(acertos / questoes.length * 100) + "%";
+            salvarResultado();
 
             mostrarTela(telaResultado);
+        }
+
+        async function salvarResultado() {
+            const status = document.getElementById("resSalvamento");
+            const respostasNumericas = respostas.map(function (resposta) {
+                return letras.indexOf(resposta);
+            });
+            status.textContent = "Salvando seu resultado...";
+            status.className = "status-auth mostrar";
+            try {
+                const resultado = await window.EstudaJaSession.saveActivityResult(atividadeAtual.titulo, respostasNumericas);
+                status.className = "status-auth mostrar sucesso";
+                status.textContent = "Resultado salvo na sua conta: " + resultado.score + "% de aproveitamento.";
+            } catch (erro) {
+                status.className = "status-auth mostrar erro";
+                status.textContent = "Não foi possível salvar no banco agora. " + erro.message;
+            }
         }
 
         // ---------- LIGAÇÃO DOS BOTÕES ----------
         document.getElementById("btnResolverAlgebra").addEventListener("click", function (e) {
             e.preventDefault();
-            iniciarAtividade();
+            iniciarAtividade("algebra");
+        });
+        document.getElementById("btnResolverCivilizacoes").addEventListener("click", function (e) {
+            e.preventDefault();
+            iniciarAtividade("civilizacoes");
+        });
+        document.getElementById("btnResolverGramatica").addEventListener("click", function (e) {
+            e.preventDefault();
+            iniciarAtividade("gramatica");
         });
         btnProxima.addEventListener("click", proxima);
         btnAnterior.addEventListener("click", anterior);

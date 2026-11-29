@@ -1,48 +1,109 @@
 (() => {
     'use strict';
 
-    const ACCOUNT_KEY = 'estudaJa.account';
-    const SESSION_KEY = 'estudaJa.session';
+    let currentUser = null;
+    let csrfToken = '';
 
-    function read(key) {
-        try {
-            const value = JSON.parse(localStorage.getItem(key));
-            return value && typeof value === 'object' ? value : null;
-        } catch {
-            return null;
+    async function requestApi(path, data) {
+        const options = { credentials: 'same-origin', cache: 'no-store' };
+        if (data !== undefined) {
+            options.method = 'POST';
+            options.headers = {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': csrfToken
+            };
+            options.body = JSON.stringify(data);
         }
+
+        let response;
+        try {
+            response = await fetch('/api/' + path, options);
+        } catch {
+            throw new Error('Abra o Estuda Já pelo servidor Python em http://127.0.0.1:8000/app/.');
+        }
+
+        const contentType = response.headers.get('Content-Type') || '';
+        if (!contentType.toLowerCase().includes('application/json')) {
+            const pageOrigin = window.location.origin;
+            const pagePort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+            if (pagePort !== '8000') {
+                throw new Error(`Esta página está aberta em ${pageOrigin}, que não está conectado ao backend. Inicie o Python e abra http://127.0.0.1:8000/app/login.html.`);
+            }
+            throw new Error('O backend respondeu uma página HTML em vez dos dados da API. Confira o terminal do Python e recarregue a página.');
+        }
+
+        let body;
+        try {
+            body = await response.json();
+        } catch {
+            throw new Error('O backend enviou JSON inválido. Confira o terminal do Python e tente novamente.');
+        }
+        if (!response.ok) throw new Error(body.error || 'Não foi possível concluir esta ação.');
+        return body;
+    }
+
+    async function refreshSession() {
+        const state = await requestApi('me');
+        currentUser = state.user;
+        csrfToken = state.csrf || '';
+        updateNavigation();
+        return currentUser;
     }
 
     function account() {
-        const value = read(ACCOUNT_KEY);
-        return value && typeof value.name === 'string' && typeof value.email === 'string' ? value : null;
+        return currentUser;
     }
 
     function session() {
-        const value = read(SESSION_KEY);
-        return value && typeof value.name === 'string' && typeof value.email === 'string' ? value : null;
+        return currentUser;
+    }
+
+    async function login(data) {
+        await requestApi('login', data);
+        return refreshSession();
+    }
+
+    async function register(data) {
+        await requestApi('register', data);
+        return refreshSession();
+    }
+
+    async function saveAnswer(kind, title, answers) {
+        if (!currentUser) await refreshSession();
+        const content = await requestApi('content');
+        const item = content.find(entry => entry.kind === kind && entry.title === title);
+        if (!item) throw new Error('Este conteúdo ainda não está cadastrado no banco do servidor.');
+        return requestApi('answer', { id: item.id, answers });
+    }
+
+    function saveActivityResult(title, answers) {
+        return saveAnswer('activity', title, answers);
+    }
+
+    function saveQuizResult(title, answers) {
+        return saveAnswer('quiz', title, answers);
+    }
+
+    function loadProgress() {
+        return requestApi('progress');
+    }
+
+    function loadContent() {
+        return requestApi('content');
+    }
+
+    async function endSession() {
+        try {
+            await requestApi('logout', {});
+            currentUser = null;
+            window.location.href = 'sobre-nos.html';
+        } catch (error) {
+            window.alert(error.message);
+        }
     }
 
     function firstName(name) {
         return name.trim().split(/\s+/)[0];
-    }
-
-    function saveAccount(data) {
-        const saved = { name: data.name.trim(), email: data.email.trim().toLowerCase() };
-        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(saved));
-        return saved;
-    }
-
-    function startSession(data = account()) {
-        if (!data) return null;
-        localStorage.setItem(SESSION_KEY, JSON.stringify(data));
-        updateNavigation();
-        return data;
-    }
-
-    function endSession() {
-        localStorage.removeItem(SESSION_KEY);
-        window.location.href = 'sobre-nos.html';
     }
 
     function updateHeroActions() {
@@ -64,14 +125,13 @@
     }
 
     function updateNavigation() {
-        const user = session();
-        if (!user) return;
+        if (!currentUser) return;
 
         document.querySelectorAll('.botao-login').forEach(button => {
-            button.textContent = `👤 Olá, ${firstName(user.name)}`;
+            button.textContent = `👤 Olá, ${firstName(currentUser.name)}`;
             button.href = 'materias.html';
-            button.title = `Acessar a área de ${user.name}`;
-            button.setAttribute('aria-label', `Acessar a área de ${user.name}`);
+            button.title = `Acessar a área de ${currentUser.name}`;
+            button.setAttribute('aria-label', `Acessar a área de ${currentUser.name}`);
 
             const actions = button.closest('.acoes-publicas') || button.parentElement;
             if (!actions) return;
@@ -101,7 +161,20 @@
         window.setTimeout(() => { window.location.href = destination.href; }, 180);
     }
 
-    window.EstudaJaSession = Object.freeze({ account, session, saveAccount, startSession, endSession });
-    document.addEventListener('DOMContentLoaded', updateNavigation, { once: true });
+    window.EstudaJaSession = Object.freeze({
+        account,
+        session,
+        login,
+        register,
+        saveActivityResult,
+        saveQuizResult,
+        loadProgress,
+        loadContent,
+        endSession
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        refreshSession().catch(() => { currentUser = null; });
+    }, { once: true });
     document.addEventListener('click', animatePageChange);
 })();

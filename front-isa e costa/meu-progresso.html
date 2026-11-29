@@ -60,7 +60,7 @@
                 <div class="cartao-estatistica">
                     <div class="estatistica-icone" style="background-color:#5720b7;">📘</div>
                     <div>
-                        <div class="estatistica-numero">24</div>
+                        <div class="estatistica-numero" id="materiaisConcluidos">0</div>
                         <div class="estatistica-rotulo">Materiais concluídos</div>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
                 <div class="cartao-estatistica">
                     <div class="estatistica-icone" style="background-color:#42a88d;">▶️</div>
                     <div>
-                        <div class="estatistica-numero">18</div>
+                        <div class="estatistica-numero" id="videosAssistidos">0</div>
                         <div class="estatistica-rotulo">Videoaulas assistidas</div>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                 <div class="cartao-estatistica">
                     <div class="estatistica-icone" style="background-color:#F5A623;">✅</div>
                     <div>
-                        <div class="estatistica-numero">32</div>
+                        <div class="estatistica-numero" id="atividadesConcluidas">0</div>
                         <div class="estatistica-rotulo">Atividades completas</div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                 <div class="cartao-estatistica">
                     <div class="estatistica-icone" style="background-color:#E0554F;">🔥</div>
                     <div>
-                        <div class="estatistica-numero">7 dias</div>
+                        <div class="estatistica-numero" id="sequenciaAtual">0 dias</div>
                         <div class="estatistica-rotulo">Sequência atual</div>
                     </div>
                 </div>
@@ -95,73 +95,155 @@
             <div class="grade-progresso">
 
                 <div class="cartao-progresso">
-                    <h3 class="titulo-secao" style="margin-bottom:0;">Tempo de estudo na semana</h3>
-
-                    <div class="barras-grafico">
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:50%;" title="30 min"></div><div class="dia">Seg</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:75%;" title="45 min"></div><div class="dia">Ter</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:33%;" title="20 min"></div><div class="dia">Qua</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:100%;" title="60 min"></div><div class="dia">Qui</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:25%;" title="15 min"></div><div class="dia">Sex</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:83%;" title="50 min"></div><div class="dia">Sáb</div></div>
-                        <div class="coluna-grafico"><div class="barra-grafico" style="height:67%;" title="40 min"></div><div class="dia">Dom</div></div>
+                    <h3 class="titulo-secao" style="margin-bottom:0;">Atividades recentes</h3>
+                    <div class="lista-itens" id="atividadesRecentes">
+                        <p class="professor">Carregando resultados salvos...</p>
                     </div>
                 </div>
 
                 <div class="cartao-progresso">
                     <h3 class="titulo-secao">Progresso por matéria</h3>
 
-                    <div class="linha-materia">
+                    <div class="linha-materia" data-materia="matematica">
                         <div class="nome">Matemática</div>
-                        <div class="barra-fundo"><div class="barra-preenchida" style="width:80%;"></div></div>
-                        <div class="porcentagem">80%</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
                     </div>
 
-                    <div class="linha-materia">
+                    <div class="linha-materia" data-materia="portugues">
                         <div class="nome">Português</div>
-                        <div class="barra-fundo"><div class="barra-preenchida" style="width:65%;"></div></div>
-                        <div class="porcentagem">65%</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
                     </div>
 
-                    <div class="linha-materia">
+                    <div class="linha-materia" data-materia="ciencias">
                         <div class="nome">Ciências</div>
-                        <div class="barra-fundo"><div class="barra-preenchida" style="width:72%;"></div></div>
-                        <div class="porcentagem">72%</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
                     </div>
 
-                    <div class="linha-materia">
+                    <div class="linha-materia" data-materia="historia">
                         <div class="nome">História</div>
-                        <div class="barra-fundo"><div class="barra-preenchida" style="width:50%;"></div></div>
-                        <div class="porcentagem">50%</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
                     </div>
 
-                    <div class="linha-materia">
+                    <div class="linha-materia" data-materia="geografia">
                         <div class="nome">Geografia</div>
-                        <div class="barra-fundo"><div class="barra-preenchida" style="width:40%;"></div></div>
-                        <div class="porcentagem">40%</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
+                    </div>
+
+                    <div class="linha-materia" data-materia="biologia">
+                        <div class="nome">Biologia</div>
+                        <div class="barra-fundo"><div class="barra-preenchida" style="width:0%;"></div></div>
+                        <div class="porcentagem">0%</div>
                     </div>
                 </div>
 
             </div>
 
 
-            <div class="cartao-progresso">
+        <div class="cartao-progresso">
                 <h3 class="titulo-secao">Sequência de estudos</h3>
 
                 <div class="linha-sequencia">
-                    <div class="dia-sequencia preenchido">S</div>
-                    <div class="dia-sequencia preenchido">T</div>
-                    <div class="dia-sequencia preenchido">Q</div>
-                    <div class="dia-sequencia preenchido">Q</div>
+                    <div class="dia-sequencia">D</div>
                     <div class="dia-sequencia">S</div>
-                    <div class="dia-sequencia preenchido">S</div>
-                    <div class="dia-sequencia preenchido">D</div>
+                    <div class="dia-sequencia">T</div>
+                    <div class="dia-sequencia">Q</div>
+                    <div class="dia-sequencia">Q</div>
+                    <div class="dia-sequencia">S</div>
+                    <div class="dia-sequencia">S</div>
                 </div>
             </div>
 
         </section>
 
     </main>
+
+    <script>
+        function normalizarMateria(valor) {
+            return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        }
+
+        function diasDeSequencia(registros) {
+            const diasAtivos = new Set(registros.map(item => item.completed.slice(0, 10)));
+            const diaAtual = new Date();
+            diaAtual.setUTCHours(0, 0, 0, 0);
+            if (!diasAtivos.has(diaAtual.toISOString().slice(0, 10))) diaAtual.setUTCDate(diaAtual.getUTCDate() - 1);
+
+            let sequencia = 0;
+            while (diasAtivos.has(diaAtual.toISOString().slice(0, 10))) {
+                sequencia++;
+                diaAtual.setUTCDate(diaAtual.getUTCDate() - 1);
+            }
+            return sequencia;
+        }
+
+        async function carregarProgresso() {
+            const listaRecente = document.getElementById('atividadesRecentes');
+            try {
+                const [registros, conteudos] = await Promise.all([
+                    window.EstudaJaSession.loadProgress(),
+                    window.EstudaJaSession.loadContent()
+                ]);
+                const porId = new Map(conteudos.map(item => [item.id, item]));
+                const concluidos = registros.map(registro => ({ ...registro, conteudo: porId.get(registro.content_id) }))
+                    .filter(registro => registro.conteudo);
+
+                document.getElementById('materiaisConcluidos').textContent = concluidos.filter(item => item.conteudo.kind === 'material').length;
+                document.getElementById('videosAssistidos').textContent = concluidos.filter(item => item.conteudo.kind === 'video').length;
+                document.getElementById('atividadesConcluidas').textContent = concluidos.filter(item => ['activity', 'quiz'].includes(item.conteudo.kind)).length;
+                document.getElementById('sequenciaAtual').textContent = diasDeSequencia(concluidos) + ' dias';
+
+                document.querySelectorAll('.linha-materia[data-materia]').forEach(linha => {
+                    const materia = normalizarMateria(linha.dataset.materia);
+                    const notas = concluidos.filter(item => normalizarMateria(item.conteudo.subject) === materia).map(item => item.score);
+                    const media = notas.length ? Math.round(notas.reduce((soma, nota) => soma + nota, 0) / notas.length) : 0;
+                    linha.querySelector('.barra-preenchida').style.width = media + '%';
+                    linha.querySelector('.porcentagem').textContent = media + '%';
+                });
+
+                listaRecente.replaceChildren();
+                concluidos.sort((a, b) => b.completed.localeCompare(a.completed)).slice(0, 5).forEach(item => {
+                    const linha = document.createElement('div');
+                    linha.className = 'item-lista';
+                    const informacao = document.createElement('div');
+                    informacao.className = 'item-info';
+                    const titulo = document.createElement('h3');
+                    titulo.textContent = item.conteudo.title;
+                    const nota = document.createElement('p');
+                    nota.className = 'professor';
+                    nota.textContent = `${item.conteudo.subject} · Nota: ${item.score}%`;
+                    informacao.append(titulo, nota);
+                    linha.append(informacao);
+                    listaRecente.append(linha);
+                });
+
+                if (!concluidos.length) {
+                    const vazio = document.createElement('p');
+                    vazio.className = 'professor';
+                    vazio.textContent = 'Você ainda não concluiu atividades ou quizzes.';
+                    listaRecente.append(vazio);
+                }
+
+                const hoje = new Date().getUTCDay();
+                document.querySelectorAll('.dia-sequencia').forEach((dia, indice) => {
+                    dia.classList.toggle('preenchido', diasDeSequencia(concluidos) > 0 && indice >= 6 - Math.min(diasDeSequencia(concluidos), 7));
+                    dia.setAttribute('aria-label', indice === (hoje + 6) % 7 ? 'Hoje' : dia.textContent);
+                });
+            } catch (error) {
+                listaRecente.replaceChildren();
+                const aviso = document.createElement('p');
+                aviso.className = 'status-auth mostrar erro';
+                aviso.textContent = error.message;
+                listaRecente.append(aviso);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarProgresso, { once: true });
+    </script>
 
 </body>
 

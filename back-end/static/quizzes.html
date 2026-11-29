@@ -58,8 +58,9 @@
                 <button class="pilula ativa" data-filtro="todos">Todos</button>
                 <button class="pilula" data-filtro="matematica">Matemática</button>
                 <button class="pilula" data-filtro="portugues">Português</button>
-                <button class="pilula" data-filtro="ciencias">Ciências</button>
                 <button class="pilula" data-filtro="historia">História</button>
+                <button class="pilula" data-filtro="biologia">Biologia</button>
+                <button class="pilula" data-filtro="ciencias">Ciências</button>
                 <button class="pilula" data-filtro="geografia">Geografia</button>
             </div>
 
@@ -155,26 +156,6 @@
         </section>
 
     </main>
-
-    <script>
-        // Filtro simples de quizzes por matéria (só front-end, sem back-end)
-        const botoesFiltro = document.querySelectorAll('.filtros .pilula');
-        const cards = document.querySelectorAll('#gradeQuizzes .quiz-card');
-
-        botoesFiltro.forEach(botao => {
-            botao.addEventListener('click', () => {
-                botoesFiltro.forEach(b => b.classList.remove('ativa'));
-                botao.classList.add('ativa');
-
-                const filtro = botao.dataset.filtro;
-
-                cards.forEach(card => {
-                    const mostrar = filtro === 'todos' || card.dataset.assunto === filtro;
-                    card.style.display = mostrar ? '' : 'none';
-                });
-            });
-        });
-    </script>
 
 </body>
 
