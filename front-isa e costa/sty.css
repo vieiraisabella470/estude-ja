@@ -2308,3 +2308,347 @@ iframe {
     }
 
 }
+
+/* ===========================================================
+   13. AJUSTES FINAIS PARA CELULAR
+   Mantém a navegação, os formulários e os conteúdos confortáveis
+   em telas estreitas, sem alterar o layout de desktop.
+   =========================================================== */
+
+@media (max-width: 700px) {
+    body {
+        display: block;
+        min-width: 320px;
+        overflow-x: hidden;
+    }
+
+    .menu {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 8px;
+        overflow: visible;
+    }
+
+    .logo-menu {
+        grid-column: 1 / -1;
+        justify-self: start;
+        min-width: 0;
+        margin: 0;
+        padding: 8px 12px;
+    }
+
+    .logo-menu h2 {
+        font-size: 18px;
+    }
+
+    .menu a,
+    .menu button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        margin: 0;
+        padding: 7px 4px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.2;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .menu a:hover,
+    .menu button:hover {
+        transform: none;
+    }
+
+    .menu a.ativo {
+        box-shadow: inset 0 -3px 0 #fff;
+    }
+
+    .principal {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .topo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 48px;
+        gap: 8px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .topo input {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        height: 46px;
+        padding: 0 12px;
+        border-radius: 10px 0 0 10px;
+        font-size: 15px;
+    }
+
+    .topo .botao-pesquisa {
+        grid-column: 2;
+        width: 48px;
+        height: 46px;
+        border-radius: 0 10px 10px 0;
+    }
+
+    .topo .botao-login,
+    .topo .botao-sair {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .conteudo {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 14px;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: clamp(25px, 7vw, 32px);
+        line-height: 1.15;
+    }
+
+    .cabecalho-pagina p {
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .containers,
+    .video-grid,
+    .quiz-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .video-card,
+    .quiz-card,
+    .container,
+    .cartao-progresso,
+    .cartao-estatistica {
+        min-width: 0;
+    }
+
+    .video-thumb {
+        height: clamp(160px, 48vw, 230px);
+    }
+
+    .filtros {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        margin-right: -14px;
+        padding: 2px 14px 10px 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filtros .pilula {
+        flex: 0 0 auto;
+        min-height: 42px;
+        padding: 10px 16px;
+        white-space: nowrap;
+        touch-action: manipulation;
+    }
+
+    .busca-pagina {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .busca-pagina input {
+        min-width: 0;
+        padding: 0 12px;
+    }
+
+    .item-lista {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .item-lista .item-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .item-info .meta {
+        gap: 8px 14px;
+    }
+
+    .grade-estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cartao-estatistica {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .estatistica-icone {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .estatistica-numero {
+        font-size: 19px;
+    }
+
+    .estatistica-rotulo {
+        font-size: 11px;
+        line-height: 1.25;
+    }
+
+    .grade-progresso {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .cartao-progresso {
+        padding: 16px 12px;
+    }
+
+    .linha-materia {
+        gap: 8px;
+    }
+
+    .linha-materia .nome {
+        width: 78px;
+        font-size: 12px;
+    }
+
+    .linha-sequencia {
+        gap: 4px;
+    }
+
+    .dia-sequencia {
+        min-width: 0;
+        border-radius: 5px;
+        font-size: 10px;
+    }
+
+    #telaConteudo .texto-conteudo {
+        padding: 20px 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .texto-conteudo .formula {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .quiz-dialog {
+        width: calc(100vw - 20px);
+        max-width: 620px;
+        max-height: 88vh;
+        max-height: 88dvh;
+        padding: 22px 16px;
+        border-radius: 14px;
+    }
+
+    .quiz-dialog fieldset {
+        min-width: 0;
+        padding: 12px 10px;
+    }
+
+    .quiz-dialog legend {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .quiz-dialog label {
+        padding: 9px 0;
+        line-height: 1.4;
+    }
+
+    body .modal-video {
+        padding: 10px;
+    }
+
+    .modal-video .modal-conteudo {
+        max-height: 92vh;
+        max-height: 92dvh;
+        overflow-y: auto;
+        padding: 16px 12px;
+    }
+
+    .modal-video .modal-conteudo h2 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .ativ-cabecalho {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .res-botoes > .botao {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nivel-hero {
+        gap: 14px;
+        padding: 20px 16px;
+    }
+
+    .nivel-hero-texto {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .mensagem {
+        gap: 10px;
+        padding: 0 8px;
+    }
+
+    .mensagem span {
+        flex: 0 0 auto;
+        font-size: 36px;
+    }
+
+    .mensagem h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .conteudo {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .grade-estatisticas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cartao-estatistica {
+        padding: 12px 14px;
+    }
+
+    .quiz-dialog {
+        padding: 20px 12px;
+    }
+}
