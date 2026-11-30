@@ -46,11 +46,17 @@ class IntegrationTests(unittest.TestCase):
             page = response.read().decode('utf-8')
             self.assertEqual(response.status, 200)
             self.assertIn('Bem-vindo de volta!', page)
-            self.assertIn('src="api.js"', page)
-            self.assertEqual(page.count('src="api.js"'), 1)
+            self.assertIn('id="formLogin"', page)
+            self.assertIn('src="sessao.js"', page)
+            self.assertNotIn('api.js', page)
             self.assertNotIn('Login validado no front-end', page)
         with self.client.open(self.base + '/video-aulas.html') as response:
-            self.assertIn('Vídeo Aulas', response.read().decode('utf-8'))
+            page = response.read().decode('utf-8')
+            self.assertIn('Vídeo Aulas', page)
+            self.assertIn('id="playerVideo"', page)
+            self.assertIn('youtube-nocookie.com/embed/', page)
+        with self.client.open(self.base + '/materias.html') as response:
+            self.assertIn('conteudo-genetica', response.read().decode('utf-8'))
         with self.client.open(self.base + '/app/login.html') as response:
             page = response.read().decode('utf-8')
             self.assertIn('id="formLogin"', page)

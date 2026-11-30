@@ -405,14 +405,16 @@ class Handler(BaseHTTPRequestHandler):
         """Entrega páginas do site ou dados de conta, catálogo, progresso e planos."""
         path = urlsplit(self.path).path
         frontend_mode = path == '/app' or path.startswith('/app/')
-        if path in ['/app', '/app/']:
+        if path in ['/', '/app', '/app/']:
             path = '/app/login.html'
+            frontend_mode = True
+        elif not frontend_mode:
+            frontend_candidate = (FRONTEND_ROOT / unquote(path.lstrip('/'))).resolve()
+            frontend_mode = frontend_candidate.is_file() and FRONTEND_ROOT in frontend_candidate.parents
         # Páginas: o servidor entrega o frontend na mesma origem da API para que
-        # login, cookies e chamadas funcionem ao abrir o site por python app.py.
-        if not frontend_mode and path == '/':
-            path = '/login.html'
+        # login, cookies e chamadas funcionem nos caminhos da raiz e de /app.
         static_root = FRONTEND_ROOT if frontend_mode else (ROOT / 'static').resolve()
-        relative_path = path[len('/app/'):] if frontend_mode else path.lstrip('/')
+        relative_path = path[len('/app/'):] if path.startswith('/app/') else path.lstrip('/')
         candidate = (static_root / unquote(relative_path)).resolve()
         if candidate.is_file() and static_root in candidate.parents:
             mimes = {
