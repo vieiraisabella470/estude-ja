@@ -84,12 +84,37 @@
         return saveAnswer('quiz', title, answers);
     }
 
+    async function saveQuizResultById(contentId, answers) {
+        if (!currentUser) await refreshSession();
+        return requestApi('answer', { id: contentId, answers });
+    }
+
     function loadProgress() {
         return requestApi('progress');
     }
 
     function loadContent() {
         return requestApi('content');
+    }
+
+    function loadQuizXp() {
+        return requestApi('xp');
+    }
+
+    function loadPlans() {
+        return requestApi('plans');
+    }
+
+    function savePlan(title, day) {
+        return requestApi('plans/save', { title, day });
+    }
+
+    function togglePlan(id) {
+        return requestApi('plans/toggle', { id });
+    }
+
+    function deletePlan(id) {
+        return requestApi('plans/delete', { id });
     }
 
     async function endSession() {
@@ -168,8 +193,14 @@
         register,
         saveActivityResult,
         saveQuizResult,
+        saveQuizResultById,
         loadProgress,
         loadContent,
+        loadQuizXp,
+        loadPlans,
+        savePlan,
+        togglePlan,
+        deletePlan,
         endSession
     });
 

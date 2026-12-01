@@ -1,0 +1,674 @@
+[
+  {
+    "title": "ENEM: Geometria",
+    "subject": "Matemática",
+    "description": "Geometria plana e espacial, áreas, setores circulares, perímetros e Pitágoras.",
+    "questions": [
+      {
+        "prompt": "O estádio do Maracanã passou por uma reforma na qual o campo retangular teve suas dimensões reduzidas de 110 m × 75 m para 105 m × 68 m. Qual foi a redução da área do campo?",
+        "options": [
+          "24 m²",
+          "35 m²",
+          "555 m²",
+          "1.110 m²",
+          "1.145 m²"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Um proprietário deseja instalar um sensor de presença cuja área de cobertura tem formato de setor circular. Existem cinco modelos, com diferentes ângulos e raios. Ele precisa cobrir pelo menos 70 m² e deseja adquirir o modelo de menor preço. Considere π = 3. As áreas dos sensores são: • Tipo I: 15° e raio de 20 m. • Tipo II: 30° e raio de 22 m. • Tipo III: 40° e raio de 12 m. • Tipo IV: 60° e raio de 16 m. • Tipo V: 90° e raio de 10 m. Qual modelo deve ser escolhido?",
+        "options": [
+          "Tipo I",
+          "Tipo II",
+          "Tipo III",
+          "Tipo IV",
+          "Tipo V"
+        ],
+        "answer": 4
+      },
+      {
+        "prompt": "Uma prefeitura planeja construir três postos de saúde que estejam à mesma distância entre si. O hospital da cidade deverá ficar à mesma distância dos três postos. Os postos formam um triângulo equilátero de lado 10 km. A distância entre o hospital e cada posto está entre:",
+        "options": [
+          "2 e 3 km",
+          "4 e 5 km",
+          "5 e 6 km",
+          "7 e 8 km",
+          "8 e 9 km"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Um quadro apresenta a imagem de um castelo e uma lua circular ao fundo. O telhado de uma torre, em formato de triângulo equilátero, cobre uma parte da lua. O centro da lua coincide com um dos vértices do telhado. A parte da lua encoberta pelo telhado corresponde a:",
+        "options": [
+          "Um cone.",
+          "Um setor circular.",
+          "Um segmento circular.",
+          "Um triângulo isósceles.",
+          "Um arco de circunferência."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Quarenta mudas de flores serão plantadas ao redor de um canteiro circular de diâmetro 2,2 m. O espaçamento previsto era de 12 cm, mas será necessário aumentá-lo para que todas as mudas sejam distribuídas igualmente. Considere π = 3. Em quantos centímetros o espaçamento deverá ser aumentado?",
+        "options": [
+          "4,50 cm",
+          "6,15 cm",
+          "9,07 cm",
+          "21,00 cm",
+          "24,30 cm"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Um professor propõe aos alunos dobrar uma folha quadrada duas vezes, fazer um recorte em arco circular no papel dobrado e, depois, desdobrá-lo. O objetivo é identificar a figura que aparece após a abertura completa da folha.",
+        "options": [
+          "Uma figura com quatro recortes circulares nos cantos.",
+          "Uma figura com dois recortes simétricos.",
+          "Uma figura com recortes simétricos produzidos pelas dobras.",
+          "Uma figura com um único recorte circular central.",
+          "Uma figura sem simetria."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Uma empresa fabrica miniaturas de instrumentos musicais. Uma das peças é produzida a partir de uma barra de aço dobrada em formato de triângulo equilátero. A altura desse triângulo é de 8 cm. Considere √3 = 1,7. Qual valor mais se aproxima do comprimento da barra utilizada?",
+        "options": [
+          "9,07 cm",
+          "13,60 cm",
+          "20,40 cm",
+          "27,18 cm",
+          "36,24 cm"
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Geografia Ambiental",
+    "subject": "Geografia",
+    "description": "Impactos ambientais, sustentabilidade, clima e território.",
+    "questions": [
+      {
+        "prompt": "O Rio Reno, na Europa, é uma importante rota de navegação. Entretanto, a diminuição do nível de suas águas tem dificultado o transporte fluvial durante determinados períodos do ano. Qual consequência econômica está relacionada a esse problema ambiental?",
+        "options": [
+          "Supressão da extração de minério.",
+          "Intensificação da atividade pesqueira.",
+          "Encarecimento da logística de transporte.",
+          "Inviabilização da agricultura de subsistência.",
+          "Sucateamento da indústria de transformação."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Pesquisadores desenvolveram um modelo computacional capaz de prever a propagação de incêndios no Cerrado. A ferramenta utiliza dados de satélite, relevo, vento, umidade e biomassa seca. O desenvolvimento dessa tecnologia evidencia:",
+        "options": [
+          "A influência da produção orgânica.",
+          "A relevância da infraestrutura viária.",
+          "A importância da cosmologia nativa.",
+          "A importância das pesquisas acadêmicas.",
+          "A interferência de interesses estrangeiros."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Um texto apresenta a experiência dos seringueiros brasileiros, que passaram da luta sindical à criação de reservas extrativistas e a novas formas de produção em harmonia com a natureza. Essa nova racionalidade produtiva se baseia na:",
+        "options": [
+          "Integração de mercados regidos por pressões regionais.",
+          "Conexão de valores fundamentados por decisões locais.",
+          "Unificação de preços delimitados por demandas nacionais.",
+          "Normatização de regras construídas por instituições mundiais.",
+          "Valorização de tradições orientadas por determinações globais."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão relaciona a retirada da vegetação amazônica à redução da umidade lançada na atmosfera pelas árvores e às alterações no regime de chuvas. A consequência ambiental apresentada está relacionada à diminuição de:",
+        "options": [
+          "Chuvas convectivas.",
+          "Correntes marítimas.",
+          "Atividades vulcânicas.",
+          "Marés oceânicas.",
+          "Radiação solar."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma liderança indígena descreve o aumento da temperatura, o desaparecimento de animais, a degradação dos rios e os prejuízos às plantações. O discurso evidencia um problema global relacionado à:",
+        "options": [
+          "Manejo tradicional.",
+          "Reciclagem residual.",
+          "Consumo consciente.",
+          "Exploração predatória.",
+          "Reaproveitamento energético."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "A ocupação desordenada de determinadas áreas, associada ao desmatamento, à agricultura inadequada e à mineração, provoca a degradação do solo. Qual fator impede a recuperação desse recurso natural?",
+        "options": [
+          "Elevação da biomassa.",
+          "Redução da salinização.",
+          "Diminuição da fertilidade.",
+          "Ampliação da microfauna.",
+          "Decomposição do substrato."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Uma pesquisa sobre o Rio Tietê identificou um trecho com água de qualidade ruim ou péssima e oxigênio insuficiente para abrigar vida. Qual é a principal origem dessa condição?",
+        "options": [
+          "Valorização do sítio urbano.",
+          "Extinção da vegetação nativa.",
+          "Recepção de densa carga de dejetos.",
+          "Captação desordenada do regime pluvial.",
+          "Expansão do uso de defensivos químicos."
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "title": "ENEM: História do Brasil",
+    "subject": "História",
+    "description": "Eleitorado, Era Vargas, escravidão, República e formação social brasileira.",
+    "questions": [
+      {
+        "prompt": "Após a Reforma Eleitoral de 1881, o número de eleitores brasileiros sofreu uma queda expressiva. O eleitorado passou de mais de um milhão de pessoas para pouco mais de cem mil. Essa redução ocorreu principalmente devido à:",
+        "options": [
+          "Restrição de gênero.",
+          "Exclusão de imigrantes.",
+          "Comprovação de domicílio.",
+          "Exigência da alfabetização.",
+          "Obrigatoriedade do sufrágio."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Durante o segundo governo de Getúlio Vargas, aliados do presidente organizaram um atentado contra o jornalista Carlos Lacerda, um dos principais opositores do governo. Qual foi uma consequência imediata desse acontecimento?",
+        "options": [
+          "Intensificação dos ataques do grupo udenista.",
+          "Intervenção dos sindicatos no conflito partidário.",
+          "Mobilização da sociedade na defesa do governo.",
+          "Abandono da censura aos meios de comunicação.",
+          "Apoio dos parlamentares aos candidatos oposicionistas."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sanitaristas brasileiros das décadas de 1920 e 1930 comparavam a organização da saúde pública à estrutura de um exército, no qual profissionais graduados eram auxiliados por trabalhadores de diferentes funções. A mensagem apresentada caracteriza-se pela:",
+        "options": [
+          "Higienização moral.",
+          "Imposição eugênica.",
+          "Assimilação cultural.",
+          "Hegemonização identitária.",
+          "Hierarquização profissional."
+        ],
+        "answer": 4
+      },
+      {
+        "prompt": "Um texto publicado no século XIX compara os costumes das mulheres de sua época com os de gerações anteriores, destacando a alfabetização e a circulação de bilhetes entre familiares. As transformações descritas relacionam-se principalmente às:",
+        "options": [
+          "Práticas de leitura e mobilidade regional.",
+          "Circulação de impressos e trânsito religioso.",
+          "Valorização da língua e imigração estrangeira.",
+          "Práticas de letramento e transformação cultural.",
+          "Flexibilização do ensino e reformismo pedagógico."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Um texto sobre a construção da ferrovia Madeira-Mamoré apresenta as condições de sofrimento enfrentadas pelos trabalhadores durante a ocupação da Amazônia. A crítica central do texto está relacionada à:",
+        "options": [
+          "Discrepância entre engenharia ambiental e equilíbrio da fauna.",
+          "Incoerência entre maquinaria estrangeira e controle da floresta.",
+          "Incompatibilidade entre investimento estatal e proteção aos nativos.",
+          "Competição entre farmacologia internacional e produtos da fitoterapia.",
+          "Contradição entre desenvolvimento nacional e respeito aos trabalhadores."
+        ],
+        "answer": 4
+      },
+      {
+        "prompt": "Uma questão aborda a hierarquia social no Brasil colonial, marcada pela concentração de terras e pela utilização de mão de obra escravizada. Essa estrutura social estava relacionada à:",
+        "options": [
+          "Distribuição igualitária das propriedades.",
+          "Concentração de terras e poder nas mãos das elites.",
+          "Ausência de atividades agrícolas.",
+          "Predominância do trabalho assalariado.",
+          "Independência econômica dos trabalhadores."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão apresenta uma sequência de acontecimentos relacionados à abolição da escravidão no Brasil, incluindo leis aprovadas durante o século XIX. Qual acontecimento encerrou juridicamente a escravidão no país?",
+        "options": [
+          "Lei Eusébio de Queirós.",
+          "Lei do Ventre Livre.",
+          "Lei dos Sexagenários.",
+          "Lei Áurea.",
+          "Proclamação da República."
+        ],
+        "answer": 3
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Gramática e Linguagem",
+    "subject": "Português",
+    "description": "Recursos linguísticos, coesão, pontuação, variação e leitura.",
+    "questions": [
+      {
+        "prompt": "Uma crônica discute as diferenças entre a escrita manual e a escrita digital. No encerramento, a autora modifica a expressão “do punho ao pixel” para “o punho e o pixel”. Qual recurso linguístico representa a síntese da opinião da autora?",
+        "options": [
+          "Emprego da primeira pessoa.",
+          "Utilização de locução adverbial.",
+          "Uso de pronome possessivo.",
+          "Adoção de termo autorreflexivo.",
+          "Substituição de uma relação de passagem por uma ideia de coexistência."
+        ],
+        "answer": 4
+      },
+      {
+        "prompt": "Uma crônica utiliza repetidamente a palavra “coisa” e suas variações para falar de situações cotidianas, sentimentos e expressões culturais. Qual recurso contribui para manter a unidade temática do texto?",
+        "options": [
+          "Intertextualidade.",
+          "Metalinguagem.",
+          "Reiteração de uma palavra e de seus cognatos.",
+          "Conexão por conjunções.",
+          "Pronominalização."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Um diálogo de personagens de um romance apresenta uma pontuação diferente da norma convencional, sem utilizar os sinais de pontuação da maneira habitual. Esse recurso contribui para:",
+        "options": [
+          "Demonstrar incompatibilidade entre romance e pontuação.",
+          "Provocar leitura equivocada das perguntas.",
+          "Singularizar o estilo do autor e representar um ambiente caótico.",
+          "Demonstrar uma exceção às regras gramaticais.",
+          "Construir a identidade de um narrador pouco escolarizado."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Em um texto literário, a repetição da palavra “todos” contribui para reforçar a ideia central e manter a continuidade das informações. Esse recurso linguístico está relacionado à:",
+        "options": [
+          "Progressão temática e coesão textual.",
+          "Ausência de conexão entre as orações.",
+          "Eliminação da unidade textual.",
+          "Substituição de verbos por adjetivos.",
+          "Interrupção da sequência narrativa."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma questão analisa a organização de um texto e a maneira como suas partes se relacionam para construir uma mensagem coerente. O aspecto linguístico central está relacionado à:",
+        "options": [
+          "Separação aleatória de frases.",
+          "Organização estrutural e construção de sentido.",
+          "Eliminação de conectivos.",
+          "Utilização exclusiva de linguagem informal.",
+          "Ausência de progressão temática."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão aborda a formação histórica da língua portuguesa e aspectos relacionados à escrita dos nomes dos meses. O conteúdo exige compreender:",
+        "options": [
+          "Apenas a conjugação verbal.",
+          "A formação histórica da língua e as convenções da escrita.",
+          "A classificação dos numerais.",
+          "A colocação pronominal em frases imperativas.",
+          "A formação de palavras por sufixação."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão aborda a progressão temática de um texto e a utilização dos sinais de pontuação na organização das ideias. A pontuação contribui principalmente para:",
+        "options": [
+          "Eliminar a relação entre as ideias.",
+          "Substituir a função dos verbos.",
+          "Organizar o texto e orientar a leitura.",
+          "Impedir a interpretação do leitor.",
+          "Eliminar a necessidade de conectivos."
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Ecologia",
+    "subject": "Biologia",
+    "description": "Ecossistemas, biodiversidade, sucessão e relações ecológicas.",
+    "questions": [
+      {
+        "prompt": "Os sapinhos-ponta-de-flecha obtêm toxinas por meio da alimentação, consumindo formigas e cupins que se alimentam de plantas que contêm essas substâncias. Animais criados em cativeiro não apresentam a mesma toxicidade. Isso ocorre principalmente devido à:",
+        "options": [
+          "Diferença de umidade entre os ambientes.",
+          "Ausência de alimentação natural.",
+          "Adaptação ao novo ambiente.",
+          "Mudança de comportamento.",
+          "Variabilidade genética."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "O Cerrado apresenta grande diversidade vegetal. Entretanto, a introdução de espécies exóticas, como o capim-gordura, pode alterar o equilíbrio do bioma devido à sua capacidade de se espalhar e competir com plantas nativas. Qual consequência pode ocorrer em longo prazo?",
+        "options": [
+          "Diversificação dos nichos ecológicos.",
+          "Assoreamento das nascentes.",
+          "Dificuldade de infiltração de água.",
+          "Diminuição das espécies nativas.",
+          "Redução das queimadas."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Um sistema agroflorestal recupera uma área degradada por meio da introdução gradual de árvores, culturas agrícolas, arbustos e trepadeiras. Ao longo do tempo, a composição da comunidade vegetal se modifica e a biodiversidade aumenta. Esse processo é análogo à:",
+        "options": [
+          "Rotação de culturas.",
+          "Sucessão ecológica.",
+          "Coevolução específica.",
+          "Adaptação por seleção.",
+          "Convergência adaptativa."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão aborda a relação entre plantas e bactérias presentes em nódulos das raízes de leguminosas, como a soja. A importância ecológica dessa associação está relacionada à:",
+        "options": [
+          "Fixação do nitrogênio atmosférico.",
+          "Produção de oxigênio pela respiração bacteriana.",
+          "Eliminação da fotossíntese.",
+          "Transformação de proteínas em glicose.",
+          "Produção de gás carbônico para as raízes."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma questão de Ecologia aborda a interação entre organismos e as consequências ambientais de alterações em uma comunidade biológica. O conceito central exige reconhecer:",
+        "options": [
+          "A ausência de relações entre espécies.",
+          "A dependência dos organismos em relação ao ambiente.",
+          "A independência dos níveis tróficos.",
+          "A interrupção dos ciclos naturais.",
+          "A ausência de competição ecológica."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma situação apresenta alterações na composição de um ecossistema em consequência da ação humana sobre as populações de organismos. Uma consequência possível é:",
+        "options": [
+          "A manutenção obrigatória do equilíbrio ecológico.",
+          "A eliminação das relações alimentares.",
+          "A alteração das cadeias e teias alimentares.",
+          "O desaparecimento dos fatores abióticos.",
+          "A interrupção da decomposição em todos os ambientes."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Uma questão apresenta a poluição de um rio urbano e a falta de oxigênio suficiente para sustentar a vida aquática. A principal causa descrita é:",
+        "options": [
+          "Aumento da fotossíntese.",
+          "Recebimento de grande quantidade de dejetos.",
+          "Diminuição da temperatura.",
+          "Aumento da salinidade natural.",
+          "Redução da incidência solar."
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Mecânica",
+    "subject": "Física",
+    "description": "Movimento, forças, energia, colisões e mecânica aplicada.",
+    "questions": [
+      {
+        "prompt": "Automóveis modernos possuem estruturas deformáveis, conhecidas como crumple zones, que se deformam durante colisões. Essa tecnologia aumenta a segurança dos passageiros porque a deformação:",
+        "options": [
+          "Aciona automaticamente os airbags.",
+          "Absorve a energia cinética do sistema.",
+          "Consome a quantidade de movimento.",
+          "Cria uma barreira rígida para os ocupantes.",
+          "Diminui a velocidade do centro de massa do sistema."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma máquina identifica que o centro de massa de uma roda está deslocado em relação ao centro geométrico. Para corrigir o desequilíbrio, um mecânico precisa adicionar uma pequena peça de chumbo. A peça deve ser posicionada:",
+        "options": [
+          "No ponto mais próximo do centro de massa atual.",
+          "No ponto superior da roda.",
+          "No ponto oposto ao deslocamento do centro de massa.",
+          "No centro geométrico da roda.",
+          "Em qualquer ponto da circunferência."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Um nadador percorre um circuito retangular com lados de 800 m e 400 m. Sua velocidade em relação à água é de 50 m/min, enquanto a correnteza apresenta velocidade de 30 m/min. Em quanto tempo o nadador completa o percurso?",
+        "options": [
+          "42 minutos.",
+          "65 minutos.",
+          "72 minutos.",
+          "105 minutos.",
+          "120 minutos."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma carga de 200 kg é presa à carroceria de um caminhão por duas cordas. O caminhão acelera e freia, e a carga está prestes a se movimentar em relação à carroceria. Considerando atrito estático de 0,2 e gravidade de 10 m/s², a questão pede as tensões nas cordas. Qual alternativa apresenta os valores corretos?",
+        "options": [
+          "Aceleração: T₁ = 0 e T₂ = 200 N; frenagem: T₁ = 600 N e T₂ = 0.",
+          "Aceleração: T₁ = 0 e T₂ = 200 N; frenagem: T₁ = 1.400 N e T₂ = 0.",
+          "Aceleração: T₁ = 0 e T₂ = 600 N; frenagem: T₁ = 600 N e T₂ = 0.",
+          "Aceleração: T₁ = 560 N e T₂ = 0; frenagem: T₁ = 0 e T₂ = 960 N.",
+          "Aceleração: T₁ = 640 N e T₂ = 0; frenagem: T₁ = 0 e T₂ = 1.040 N."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma rodovia possui 480 km e dez praças de pedágio. O carro percorre a rodovia a 100 km/h, mas perde três minutos em cada pedágio. O caminhão utiliza o sistema automático e percorre a estrada a 80 km/h sem parar nas cabines. Quantos minutos a menos o carro leva em relação ao caminhão?",
+        "options": [
+          "30 minutos.",
+          "42 minutos.",
+          "72 minutos.",
+          "288 minutos.",
+          "360 minutos."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma caixa está sobre um plano inclinado. A questão analisa a força de atrito que atua entre a caixa e a superfície enquanto o corpo permanece em movimento ou em iminência de movimento. A força de atrito atua:",
+        "options": [
+          "Sempre no sentido da força peso.",
+          "No mesmo sentido do deslocamento relativo entre as superfícies.",
+          "Em sentido contrário à tendência de movimento relativo.",
+          "Sempre perpendicular ao plano inclinado.",
+          "Apenas quando o corpo está em repouso absoluto."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Um avião precisa chegar a determinado destino enquanto sofre a ação de ventos laterais. Para determinar a direção em que o piloto deve orientar a aeronave, é necessário considerar:",
+        "options": [
+          "Apenas a velocidade do avião.",
+          "Apenas a velocidade do vento.",
+          "A soma vetorial das velocidades do avião em relação ao ar e do vento.",
+          "A multiplicação das velocidades.",
+          "A diferença entre as massas do avião e do ar."
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Cultura e Sociedade",
+    "subject": "Sociologia",
+    "description": "Cultura, identidade, desigualdade, cidadania e relações sociais.",
+    "questions": [
+      {
+        "prompt": "A canção “Sinal Fechado”, de Paulinho da Viola, retrata duas pessoas que se encontram rapidamente, trocam poucas palavras e prometem conversar em outra ocasião. A situação representa:",
+        "options": [
+          "A consolidação de relações comunitárias.",
+          "A permanência das relações tradicionais.",
+          "O fortalecimento dos vínculos familiares.",
+          "A efemeridade dos vínculos de afetividade.",
+          "A ampliação da participação política."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "O movimento Black Lives Matter defende a valorização das vidas negras e reconhece que esse grupo é formado por pessoas com diferentes identidades, experiências e condições sociais. A reivindicação apresentada está relacionada à necessidade de:",
+        "options": [
+          "Manter a conquista de direitos sociais.",
+          "Integrar a diversidade do grupo identitário.",
+          "Priorizar a preservação de culturas africanas.",
+          "Defender a adoção de valores supremacistas.",
+          "Permitir a permanência do modelo androcêntrico."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma obra apresenta a representação do Sertão por meio de uma avó que borda caminhos e memórias. A imagem relaciona o espaço geográfico às experiências de vida. A definição apresentada associa o Sertão a:",
+        "options": [
+          "Percursos e roteiros turísticos.",
+          "Trajetos e movimentos holísticos.",
+          "Vivências e itinerários socioafetivos.",
+          "Fronteiras e demarcações territoriais.",
+          "Profissões e interesses econômicos."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Um trecho do diário de Carolina Maria de Jesus relata a violência praticada contra uma pessoa negra por um guarda branco e denuncia a permanência de práticas discriminatórias mesmo após o fim legal da escravidão. O texto evidencia:",
+        "options": [
+          "Racismo estrutural.",
+          "Desemprego latente.",
+          "Concentração de renda.",
+          "Exclusão informacional.",
+          "Precariedade da educação."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma questão aborda a naturalização da inferioridade social das mulheres e a utilização de políticas públicas específicas para enfrentar desigualdades de gênero. A medida apresentada relaciona-se à:",
+        "options": [
+          "Discriminação positiva.",
+          "Neutralidade cultural.",
+          "Segregação territorial.",
+          "Exclusão política.",
+          "Meritocracia econômica."
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uma questão aborda as formas de violência contra a mulher previstas na Lei Maria da Penha e a importância da proteção de sua autonomia econômica e patrimonial. A legislação busca:",
+        "options": [
+          "Restringir a participação política das mulheres.",
+          "Proteger a autonomia e combater diferentes formas de violência.",
+          "Eliminar a responsabilidade civil dos agressores.",
+          "Transferir a responsabilidade da violência às vítimas.",
+          "Limitar os direitos econômicos das mulheres."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Uma questão apresenta o direito dos povos indígenas de manter, controlar, proteger e desenvolver suas manifestações culturais, conhecimentos e tradições. Esse direito está relacionado à:",
+        "options": [
+          "Assimilação obrigatória à cultura dominante.",
+          "Perda da identidade coletiva.",
+          "Preservação da autonomia e da identidade cultural.",
+          "Eliminação das tradições comunitárias.",
+          "Substituição dos conhecimentos tradicionais."
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "title": "ENEM: Interpretação em Inglês",
+    "subject": "Inglês",
+    "description": "Interpretação, vocabulário e temas sociais em língua inglesa.",
+    "questions": [
+      {
+        "prompt": "Angela Davis afirma que a filosofia precisa estar relacionada aos problemas humanos e contribuir para combater a pobreza, a opressão e as dificuldades sociais. Ao discutir a relevância da filosofia, a autora pretende:",
+        "options": [
+          "Criticá-la pela restrição temática.",
+          "Vinculá-la exclusivamente ao universo acadêmico.",
+          "Afastá-la da abordagem socrática.",
+          "Aproximá-la dos problemas sociais.",
+          "Responsabilizá-la pela pobreza humana."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Uma questão apresenta citações atribuídas a Albert Einstein e Bob Marley. Ambas transmitem uma reflexão sobre as dificuldades e a maneira como as pessoas lidam com as situações adversas. A relação entre as citações está na ideia de:",
+        "options": [
+          "Evitar qualquer situação de risco.",
+          "Rejeitar mudanças inesperadas.",
+          "Transformar dificuldades em oportunidades.",
+          "Priorizar exclusivamente o sucesso financeiro.",
+          "Desconsiderar as experiências passadas."
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Em uma letra de música que aborda o ódio e a intolerância, a expressão “instead of” é utilizada para estabelecer uma relação entre duas ideias. Essa expressão significa:",
+        "options": [
+          "Apesar de.",
+          "Em vez de.",
+          "Por causa de.",
+          "Além de.",
+          "De acordo com."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Um cartaz de campanha em inglês apresenta informações sobre o desperdício de alimentos e seus impactos ambientais. A mensagem central do cartaz é que:",
+        "options": [
+          "Os aterros sanitários precisam ser ampliados.",
+          "O desperdício degrada o meio ambiente.",
+          "Os mercados devem doar alimentos perecíveis.",
+          "A desnutrição compromete o raciocínio.",
+          "As residências precisam de refrigeradores."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Um poema utiliza a expressão “No man is an island” para apresentar uma reflexão sobre a existência humana. A expressão destaca:",
+        "options": [
+          "A independência completa dos indivíduos.",
+          "A importância das relações e da interdependência humana.",
+          "A superioridade de determinadas culturas.",
+          "A necessidade de isolamento social.",
+          "A impossibilidade de comunicação entre pessoas."
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Um texto autobiográfico apresenta experiências de uma pessoa com identidade cubano-americana, destacando sua relação com diferentes referências culturais. O texto aborda principalmente:",
+        "options": [
+          "A rejeição de todas as tradições familiares.",
+          "A superioridade de uma língua sobre outra.",
+          "A impossibilidade de adaptação cultural.",
+          "A construção da identidade a partir de diferentes culturas.",
+          "A substituição completa da cultura de origem."
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Um cartaz em inglês utiliza elementos visuais e verbais para apresentar uma campanha contra a discriminação de gênero. A campanha procura conscientizar o público sobre:",
+        "options": [
+          "A necessidade de combater a discriminação de gênero.",
+          "A importância da separação entre homens e mulheres.",
+          "A superioridade profissional de um gênero.",
+          "A exclusão das mulheres dos espaços públicos.",
+          "A manutenção dos papéis tradicionais de gênero."
+        ],
+        "answer": 0
+      }
+    ]
+  }
+]

@@ -67,6 +67,11 @@ def password_ok(password, encoded):
         return False
     return hmac.compare_digest(password_hash(password, salt), encoded)
 
+def quiz_xp(correct_count, question_count):
+    """Calcula XP por conclusão do quiz, acertos e nota perfeita."""
+    perfect = question_count > 0 and correct_count == question_count
+    return 5 + correct_count * 10 + (15 if perfect else 0)
+
 def initialize():
     """Cria as tabelas e insere o conteúdo de demonstração apenas uma vez."""
     DB.parent.mkdir(parents=True, exist_ok=True)
@@ -89,6 +94,12 @@ def initialize():
           content_id INTEGER REFERENCES content(id) ON DELETE CASCADE,
           score INTEGER NOT NULL DEFAULT 100, completed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
           PRIMARY KEY(user_id,content_id));
+        CREATE TABLE IF NOT EXISTS quiz_attempts (
+          id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+          content_id INTEGER REFERENCES content(id) ON DELETE CASCADE,
+          score INTEGER NOT NULL, question_count INTEGER NOT NULL,
+          correct_count INTEGER NOT NULL, xp INTEGER NOT NULL,
+          completed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
         CREATE TABLE IF NOT EXISTS plans (
           id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
           title TEXT NOT NULL, day TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
@@ -279,6 +290,30 @@ def initialize():
                 )
             db.execute("INSERT INTO settings VALUES('front_content_seeded_v1','1')")
 
+        # Importa, uma única vez, os quizzes por disciplina do material complementar.
+        if not db.execute("SELECT 1 FROM settings WHERE key='pdf_quizzes_seeded_v1'").fetchone():
+            with (ROOT / 'quizzes_pdf.json').open(encoding='utf-8') as source:
+                pdf_quizzes = json.load(source)
+            for quiz in pdf_quizzes:
+                db.execute(
+                    'INSERT INTO content(kind,title,subject,description,questions) VALUES(?,?,?,?,?)',
+                    ('quiz', quiz['title'], quiz['subject'], quiz['description'],
+                     json.dumps(quiz['questions'], ensure_ascii=False)),
+                )
+            db.execute("INSERT INTO settings VALUES('pdf_quizzes_seeded_v1','1')")
+
+        # Adiciona os quizzes ENEM por matéria sem duplicar dados em bancos existentes.
+        if not db.execute("SELECT 1 FROM settings WHERE key='enem_quizzes_seeded_v1'").fetchone():
+            with (ROOT / 'questoes_enem.json').open(encoding='utf-8') as source:
+                enem_quizzes = json.load(source)
+            for quiz in enem_quizzes:
+                db.execute(
+                    'INSERT INTO content(kind,title,subject,description,questions) VALUES(?,?,?,?,?)',
+                    ('quiz', quiz['title'], quiz['subject'], quiz['description'],
+                     json.dumps(quiz['questions'], ensure_ascii=False)),
+                )
+            db.execute("INSERT INTO settings VALUES('enem_quizzes_seeded_v1','1')")
+
         # Corrige links ausentes nas aulas do catálogo legado sem recriar conteúdos.
         if not db.execute("SELECT 1 FROM settings WHERE key='video_links_seeded_v1'").fetchone():
             db.execute(
@@ -299,6 +334,25 @@ def initialize():
                 ('https://www.youtube.com/watch?v=WePSQtUzYvk', 'Gramática básica'),
             )
             db.execute("INSERT INTO settings VALUES('video_links_seeded_v1','1')")
+
+        # Converte conclusões antigas de quizzes em um saldo inicial de XP.
+        if not db.execute("SELECT 1 FROM settings WHERE key='legacy_quiz_xp_seeded_v1'").fetchone():
+            legacy_attempts = db.execute(
+                "SELECT p.user_id,p.content_id,p.score,p.completed,c.questions "
+                "FROM progress p JOIN content c ON c.id=p.content_id WHERE c.kind='quiz'"
+            ).fetchall()
+            for attempt in legacy_attempts:
+                question_count = len(json.loads(attempt['questions']))
+                if not question_count:
+                    continue
+                correct_count = round(question_count * attempt['score'] / 100)
+                db.execute(
+                    'INSERT INTO quiz_attempts(user_id,content_id,score,question_count,correct_count,xp,completed) '
+                    'VALUES(?,?,?,?,?,?,?)',
+                    (attempt['user_id'], attempt['content_id'], attempt['score'], question_count,
+                     correct_count, quiz_xp(correct_count, question_count), attempt['completed']),
+                )
+            db.execute("INSERT INTO settings VALUES('legacy_quiz_xp_seeded_v1','1')")
 
 # Validação de entrada: protege formulários e operações administrativas da API.
 def valid_url(value):
@@ -449,6 +503,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(200,[dict(x) for x in db.execute('SELECT content_id,score,completed FROM progress WHERE user_id=?',(session['user_id'],))])
             if path == '/api/plans':
                 return self.respond(200,[dict(x) for x in db.execute('SELECT id,title,day,done FROM plans WHERE user_id=? ORDER BY day,id',(session['user_id'],))])
+            if path == '/api/xp':
+                attempts = [dict(x) for x in db.execute(
+                    'SELECT content_id,score,question_count,correct_count,xp,completed '
+                    'FROM quiz_attempts WHERE user_id=? ORDER BY completed,id',
+                    (session['user_id'],),
+                )]
+                return self.respond(200,{'total_xp':sum(attempt['xp'] for attempt in attempts),'attempts':attempts})
         self.respond(404,{'error':'Página não encontrada.'})
 
     def do_POST(self):
@@ -551,6 +612,10 @@ class Handler(BaseHTTPRequestHandler):
                 if not item:
                     return self.respond(404,{'error':'Conteúdo não encontrado.'})
                 score = 100
+                correct_count = 0
+                question_count = 0
+                xp_awarded = 0
+                review = []
                 if item['kind'] in QUESTION_CONTENT_KINDS:
                     if path != '/api/answer':
                         return self.respond(400,{'error':'Responda às questões primeiro.'})
@@ -558,11 +623,34 @@ class Handler(BaseHTTPRequestHandler):
                     answers = data.get('answers')
                     if not questions or not isinstance(answers,list) or len(answers)!=len(questions) or any(type(answer) is not int or answer<0 or answer>=len(question['options']) for answer,question in zip(answers,questions)):
                         return self.respond(400,{'error':'Responda a todas as questões.'})
-                    score = round(100*sum(answer==question['answer'] for answer,question in zip(answers,questions))/len(questions))
+                    question_count = len(questions)
+                    correct_count = sum(answer==question['answer'] for answer,question in zip(answers,questions))
+                    score = round(100*correct_count/question_count)
+                    review = [
+                        {
+                            'prompt': question['prompt'],
+                            'options': question['options'],
+                            'selected': selected,
+                            'correct': question['answer'],
+                        }
+                        for question, selected in zip(questions, answers)
+                    ]
                 elif path != '/api/complete':
                     return self.respond(400,{'error':'Este conteúdo não possui questões.'})
                 db.execute('INSERT INTO progress(user_id,content_id,score) VALUES(?,?,?) ON CONFLICT(user_id,content_id) DO UPDATE SET score=excluded.score,completed=CURRENT_TIMESTAMP',(session['user_id'],item['id'],score))
                 saved_score = score
+                total_xp = 0
+                if item['kind'] == 'quiz':
+                    xp_awarded = quiz_xp(correct_count, question_count)
+                    db.execute(
+                        'INSERT INTO quiz_attempts(user_id,content_id,score,question_count,correct_count,xp) '
+                        'VALUES(?,?,?,?,?,?)',
+                        (session['user_id'], item['id'], score, question_count, correct_count, xp_awarded),
+                    )
+                    total_xp = db.execute(
+                        'SELECT COALESCE(SUM(xp),0) FROM quiz_attempts WHERE user_id=?',
+                        (session['user_id'],),
+                    ).fetchone()[0]
             if path == '/api/plans/save':
                 title,day = data.get('title',''),data.get('day','')
                 if not isinstance(title,str) or not isinstance(day,str) or not 1<=len(title.strip())<=160:
@@ -586,7 +674,12 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith('/api/admin/'):
             return self.respond(200,{'ok':True})
         if path in ['/api/complete','/api/answer']:
-            return self.respond(200,{'score':saved_score})
+            return self.respond(200,{
+                'score':saved_score,
+                'xp_awarded':xp_awarded,
+                'total_xp':total_xp,
+                'review':review if item['kind'] == 'quiz' else [],
+            })
         if path in ['/api/plans/save','/api/plans/toggle','/api/plans/delete']:
             return self.respond(200,{'ok':True})
         self.respond(404,{'error':'Ação não encontrada.'})

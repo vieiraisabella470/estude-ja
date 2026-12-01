@@ -56,103 +56,451 @@
 
 
             <div class="nivel-hero">
-                <div class="nivel-selo-grande">4</div>
+                <div class="nivel-selo-grande" id="nivelNumero">1</div>
 
                 <div class="nivel-hero-texto">
                     <div class="rotulo">Nível atual</div>
-                    <h2>Avançado</h2>
+                    <h2 id="nivelNome">Iniciante</h2>
 
-                    <div class="barra-xp-fundo">
-                        <div class="barra-xp-preenchida" style="width: 64%;"></div>
+                    <div class="barra-xp-fundo" id="barraNivelFundo" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="barra-xp-preenchida" id="barraNivel" style="width: 0%;"></div>
                     </div>
 
-                    <div class="xp-legenda">320 / 500 XP para o próximo nível</div>
+                    <div class="xp-legenda" id="legendaXp">Carregando XP...</div>
                 </div>
             </div>
+
+            <p class="xp-regras">Como ganhar XP: +5 por quiz concluído, +10 por resposta correta e bônus de +15 ao acertar todas.</p>
+            <p id="statusNivel" class="status-auth" role="status" aria-live="polite"></p>
 
 
             <h3 class="titulo-secao">Trilha de níveis</h3>
 
-            <div class="trilha-niveis">
-                <div class="item-nivel concluido">
+            <div class="trilha-niveis" id="trilhaNiveis">
+                <div class="item-nivel" data-nivel="1">
                     <div class="circulo">1</div>
                     <h4>Iniciante</h4>
-                    <p>Concluído</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
 
-                <div class="item-nivel concluido">
+                <div class="item-nivel" data-nivel="2">
                     <div class="circulo">2</div>
                     <h4>Aprendiz</h4>
-                    <p>Concluído</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
 
-                <div class="item-nivel concluido">
+                <div class="item-nivel" data-nivel="3">
                     <div class="circulo">3</div>
                     <h4>Intermediário</h4>
-                    <p>Concluído</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
 
-                <div class="item-nivel atual">
+                <div class="item-nivel" data-nivel="4">
                     <div class="circulo">4</div>
                     <h4>Avançado</h4>
-                    <p>Em progresso</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
 
-                <div class="item-nivel bloqueado">
+                <div class="item-nivel" data-nivel="5">
                     <div class="circulo">5</div>
                     <h4>Especialista</h4>
-                    <p>Bloqueado</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
 
-                <div class="item-nivel bloqueado">
+                <div class="item-nivel" data-nivel="6">
                     <div class="circulo">6</div>
                     <h4>Mestre</h4>
-                    <p>Bloqueado</p>
+                    <p data-status-nivel>Bloqueado</p>
                 </div>
             </div>
 
 
-            <h3 class="titulo-secao">Conquistas</h3>
+            <div class="cabecalho-conquistas">
+                <h3 class="titulo-secao">Conquistas</h3>
+                <span id="resumoConquistas" aria-live="polite">Carregando conquistas...</span>
+            </div>
 
             <div class="grade-conquistas">
 
-                <div class="conquista desbloqueada">
+                <div class="conquista bloqueada" id="conquistaPrimeiroQuiz">
                     <div class="conquista-icone">🏆</div>
                     <div>
                         <h5>Primeiro quiz</h5>
-                        <p>Completou seu 1º quiz</p>
+                        <p data-detalhe-conquista>Conclua um quiz para desbloquear</p>
                     </div>
                 </div>
 
-                <div class="conquista desbloqueada">
+                <div class="conquista bloqueada" id="conquista7Dias">
                     <div class="conquista-icone">🔥</div>
                     <div>
                         <h5>7 dias seguidos</h5>
-                        <p>Sequência de estudos</p>
+                        <p data-detalhe-conquista>Maior sequência: 0 de 7 dias</p>
                     </div>
                 </div>
 
-                <div class="conquista desbloqueada">
+                <div class="conquista bloqueada" id="conquista100Questoes">
                     <div class="conquista-icone">💯</div>
                     <div>
                         <h5>100 questões</h5>
-                        <p>Respondidas no total</p>
+                        <p data-detalhe-conquista>0 de 100 questões respondidas</p>
                     </div>
                 </div>
 
-                <div class="conquista bloqueada">
+                <div class="conquista bloqueada" id="conquistaNotaMaxima">
                     <div class="conquista-icone">⭐</div>
                     <div>
                         <h5>Nota máxima</h5>
-                        <p>10/10 em um quiz</p>
+                        <p data-detalhe-conquista>Alcance 100% em um quiz</p>
+                    </div>
+                </div>
+
+                <div class="conquista bloqueada" id="conquistaCincoQuizzes">
+                    <div class="conquista-icone">📚</div>
+                    <div>
+                        <h5>Ritmo de estudos</h5>
+                        <p data-detalhe-conquista>Conclua 5 quizzes</p>
+                    </div>
+                </div>
+
+                <div class="conquista bloqueada" id="conquista500Xp">
+                    <div class="conquista-icone">⚡</div>
+                    <div>
+                        <h5>500 XP</h5>
+                        <p data-detalhe-conquista>Acumule 500 XP nos quizzes</p>
                     </div>
                 </div>
 
             </div>
+
+            <section class="historico-xp" aria-labelledby="tituloHistoricoXp">
+                <div class="historico-xp-cabecalho">
+                    <div>
+                        <h3 class="titulo-secao" id="tituloHistoricoXp">Seus ganhos de XP</h3>
+                        <p>XP recebido em cada tentativa de quiz, salvo na sua conta.</p>
+                    </div>
+                    <strong id="totalXpHistorico">0 XP acumulados</strong>
+                </div>
+                <div class="lista-historico-xp" id="listaHistoricoXp" aria-live="polite">
+                    <p class="metas-vazio">Carregando seu histórico...</p>
+                </div>
+            </section>
+
+            <section class="cartao-metas" aria-labelledby="tituloMetas">
+                <h3 class="titulo-secao" id="tituloMetas">Metas de estudo</h3>
+                <p class="metas-intro">Crie objetivos com prazo e acompanhe o que já concluiu. Suas metas ficam salvas na sua conta.</p>
+                <form id="formMeta" class="form-metas">
+                    <label for="tituloMeta">Nova meta</label>
+                    <input id="tituloMeta" name="title" type="text" maxlength="160" placeholder="Ex.: Resolver o quiz de geometria" required>
+                    <label for="prazoMeta">Prazo</label>
+                    <input id="prazoMeta" name="day" type="date" required>
+                    <button class="botao verde" type="submit">Adicionar meta</button>
+                </form>
+                <p id="statusMetas" class="status-auth" role="status" aria-live="polite"></p>
+                <div class="lista-metas" id="listaMetas" aria-live="polite">
+                    <p class="metas-vazio">Carregando suas metas...</p>
+                </div>
+            </section>
 
         </section>
 
     </main>
+
+<script>
+    (() => {
+        const niveis = [
+            { nome: 'Iniciante', xp: 0 },
+            { nome: 'Aprendiz', xp: 100 },
+            { nome: 'Intermediário', xp: 250 },
+            { nome: 'Avançado', xp: 450 },
+            { nome: 'Especialista', xp: 700 },
+            { nome: 'Mestre', xp: 1000 }
+        ];
+
+        const statusNivel = document.getElementById('statusNivel');
+        const statusMetas = document.getElementById('statusMetas');
+        const listaMetas = document.getElementById('listaMetas');
+        const formMeta = document.getElementById('formMeta');
+        const tituloMeta = document.getElementById('tituloMeta');
+        const prazoMeta = document.getElementById('prazoMeta');
+        const listaHistoricoXp = document.getElementById('listaHistoricoXp');
+
+        function setStatus(elemento, mensagem, tipo = '') {
+            elemento.textContent = mensagem;
+            elemento.className = mensagem ? `status-auth mostrar ${tipo}`.trim() : 'status-auth';
+        }
+
+        function datasDeEstudo(progresso, tentativas) {
+            return new Set([
+                ...progresso.map(item => String(item.completed || '').slice(0, 10)),
+                ...tentativas.map(item => String(item.completed || '').slice(0, 10))
+            ].filter(data => /^\d{4}-\d{2}-\d{2}$/.test(data)));
+        }
+
+        function maiorSequencia(datasAtivas) {
+            const ordenadas = [...datasAtivas].sort();
+            let maior = 0;
+            let atual = 0;
+            let diaAnterior = null;
+
+            ordenadas.forEach(dia => {
+                const data = Date.parse(`${dia}T00:00:00Z`);
+                atual = diaAnterior !== null && data - diaAnterior === 86_400_000 ? atual + 1 : 1;
+                maior = Math.max(maior, atual);
+                diaAnterior = data;
+            });
+            return maior;
+        }
+
+        function desbloquearConquista(id, desbloqueada, detalhe) {
+            const conquista = document.getElementById(id);
+            conquista.classList.toggle('desbloqueada', desbloqueada);
+            conquista.classList.toggle('bloqueada', !desbloqueada);
+            conquista.querySelector('[data-detalhe-conquista]').textContent = detalhe;
+            conquista.setAttribute('aria-label', `${conquista.querySelector('h5').textContent}: ${detalhe}`);
+        }
+
+        function renderizarHistoricoXp(xpData, conteudos) {
+            const porId = new Map(conteudos.map(item => [item.id, item]));
+            const tentativas = [...xpData.attempts].sort((a, b) =>
+                String(b.completed).localeCompare(String(a.completed)) || b.content_id - a.content_id
+            );
+            document.getElementById('totalXpHistorico').textContent = `${xpData.total_xp} XP acumulados`;
+            listaHistoricoXp.replaceChildren();
+
+            if (!tentativas.length) {
+                const vazio = document.createElement('p');
+                vazio.className = 'metas-vazio';
+                vazio.textContent = 'Você ainda não ganhou XP. Conclua um quiz para registrar seu primeiro ganho.';
+                listaHistoricoXp.append(vazio);
+                return;
+            }
+
+            tentativas.slice(0, 8).forEach(tentativa => {
+                const linha = document.createElement('article');
+                linha.className = 'linha-historico-xp';
+                const texto = document.createElement('div');
+                const titulo = document.createElement('h4');
+                titulo.textContent = porId.get(tentativa.content_id)?.title || 'Quiz concluído';
+                const detalhe = document.createElement('p');
+                const data = new Date(`${String(tentativa.completed).replace(' ', 'T')}Z`);
+                const dataFormatada = Number.isNaN(data.getTime())
+                    ? 'Data indisponível'
+                    : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'UTC' }).format(data);
+                detalhe.textContent = `${tentativa.correct_count} de ${tentativa.question_count} acertos · ${tentativa.score}% · ${dataFormatada}`;
+                texto.append(titulo, detalhe);
+                const pontos = document.createElement('strong');
+                pontos.textContent = `+${tentativa.xp} XP`;
+                linha.append(texto, pontos);
+                listaHistoricoXp.append(linha);
+            });
+        }
+
+        function atualizarNivel(totalXp) {
+            let indiceAtual = niveis.length - 1;
+            for (let indice = 0; indice < niveis.length; indice++) {
+                if (totalXp < niveis[indice].xp) {
+                    indiceAtual = Math.max(0, indice - 1);
+                    break;
+                }
+            }
+
+            const atual = niveis[indiceAtual];
+            const proximo = niveis[indiceAtual + 1];
+            const pontosNoNivel = totalXp - atual.xp;
+            const faixa = proximo ? proximo.xp - atual.xp : 0;
+            const percentual = proximo ? Math.min(100, Math.round(pontosNoNivel / faixa * 100)) : 100;
+
+            document.getElementById('nivelNumero').textContent = indiceAtual + 1;
+            document.getElementById('nivelNome').textContent = atual.nome;
+            document.getElementById('barraNivel').style.width = `${percentual}%`;
+            document.getElementById('barraNivelFundo').setAttribute('aria-valuenow', String(percentual));
+            document.getElementById('legendaXp').textContent = proximo
+                ? `${totalXp} XP no total · ${pontosNoNivel} / ${faixa} XP neste nível · faltam ${proximo.xp - totalXp} XP para ${proximo.nome}`
+                : `${totalXp} XP no total · nível máximo alcançado`;
+
+            document.querySelectorAll('.item-nivel[data-nivel]').forEach(item => {
+                const nivel = Number(item.dataset.nivel);
+                const concluido = nivel < indiceAtual + 1;
+                const emProgresso = nivel === indiceAtual + 1;
+                item.classList.toggle('concluido', concluido);
+                item.classList.toggle('atual', emProgresso);
+                item.classList.toggle('bloqueado', !concluido && !emProgresso);
+                item.querySelector('[data-status-nivel]').textContent = concluido
+                    ? 'Concluído'
+                    : emProgresso ? (proximo ? 'Em progresso' : 'Nível máximo') : `Desbloqueia com ${niveis[nivel - 1].xp} XP`;
+            });
+        }
+
+        function contarQuestoesRespondidas(progresso, conteudos, tentativas) {
+            const porId = new Map(conteudos.map(item => [item.id, item]));
+            const quizzesComTentativas = new Set(tentativas.map(item => item.content_id));
+            const questoesDosQuizzesAntigos = progresso
+                .filter(item => porId.get(item.content_id)?.kind === 'quiz' && !quizzesComTentativas.has(item.content_id))
+                .reduce((total, item) => total + (porId.get(item.content_id)?.questions.length || 0), 0);
+            const questoesDasAtividades = progresso
+                .filter(item => porId.get(item.content_id)?.kind === 'activity')
+                .reduce((total, item) => total + (porId.get(item.content_id)?.questions.length || 0), 0);
+            const questoesNasTentativas = tentativas.reduce((total, item) => total + item.question_count, 0);
+            return questoesDosQuizzesAntigos + questoesDasAtividades + questoesNasTentativas;
+        }
+
+        function atualizarConquistas(progresso, conteudos, xpData) {
+            const tentativas = xpData.attempts;
+            const quizzesComTentativas = new Set(tentativas.map(item => item.content_id));
+            const quizzesLegados = progresso.filter(item => !quizzesComTentativas.has(item.content_id) && conteudos.some(conteudo =>
+                conteudo.id === item.content_id && conteudo.kind === 'quiz')).length;
+            const quizzesConcluidos = tentativas.length + quizzesLegados;
+            const questoes = contarQuestoesRespondidas(progresso, conteudos, tentativas);
+            const datasAtivas = datasDeEstudo(progresso, tentativas);
+            const sequencia = maiorSequencia(datasAtivas);
+            const notaMaxima = tentativas.some(item => item.score === 100) || progresso.some(item =>
+                item.score === 100 && conteudos.some(conteudo => conteudo.id === item.content_id && conteudo.kind === 'quiz'));
+
+            desbloquearConquista('conquistaPrimeiroQuiz', quizzesConcluidos > 0,
+                quizzesConcluidos ? `${quizzesConcluidos} tentativa(s) de quiz registrada(s)` : 'Conclua um quiz para desbloquear');
+            desbloquearConquista('conquista7Dias', sequencia >= 7,
+                sequencia >= 7 ? `Maior sequência: ${sequencia} dias` : `Maior sequência: ${sequencia} de 7 dias`);
+            desbloquearConquista('conquista100Questoes', questoes >= 100,
+                `${questoes} de 100 questões respondidas`);
+            desbloquearConquista('conquistaNotaMaxima', notaMaxima,
+                notaMaxima ? 'Você tirou 100% em um quiz' : 'Alcance 100% em um quiz');
+            desbloquearConquista('conquistaCincoQuizzes', quizzesConcluidos >= 5,
+                `${Math.min(quizzesConcluidos, 5)} de 5 quizzes concluídos`);
+            desbloquearConquista('conquista500Xp', xpData.total_xp >= 500,
+                `${Math.min(xpData.total_xp, 500)} de 500 XP acumulados`);
+            const desbloqueadas = document.querySelectorAll('.conquista.desbloqueada').length;
+            document.getElementById('resumoConquistas').textContent = `${desbloqueadas} de 6 conquistas desbloqueadas`;
+        }
+
+        function dataLocalISO() {
+            const hoje = new Date();
+            hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+            return hoje.toISOString().slice(0, 10);
+        }
+
+        function formatarData(dia) {
+            return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'UTC' })
+                .format(new Date(`${dia}T12:00:00Z`));
+        }
+
+        function renderizarMetas(metas) {
+            listaMetas.replaceChildren();
+            if (!metas.length) {
+                const vazio = document.createElement('p');
+                vazio.className = 'metas-vazio';
+                vazio.textContent = 'Você ainda não criou metas. Adicione uma acima para organizar seus estudos.';
+                listaMetas.append(vazio);
+                return;
+            }
+
+            metas.forEach(meta => {
+                const linha = document.createElement('article');
+                linha.className = `meta-estudo${meta.done ? ' concluida' : ''}`;
+                const informacao = document.createElement('div');
+                informacao.className = 'meta-estudo-info';
+                const titulo = document.createElement('h4');
+                titulo.textContent = meta.title;
+                const prazo = document.createElement('p');
+                prazo.textContent = meta.done
+                    ? `Concluída · prazo ${formatarData(meta.day)}`
+                    : meta.day < dataLocalISO() ? `Atrasada · prazo ${formatarData(meta.day)}` : `Prazo ${formatarData(meta.day)}`;
+                informacao.append(titulo, prazo);
+
+                const acoes = document.createElement('div');
+                acoes.className = 'meta-estudo-acoes';
+                const concluir = document.createElement('button');
+                concluir.type = 'button';
+                concluir.className = 'botao-meta';
+                concluir.textContent = meta.done ? 'Reabrir' : 'Concluir';
+                concluir.setAttribute('aria-label', `${meta.done ? 'Reabrir' : 'Concluir'} meta: ${meta.title}`);
+                concluir.addEventListener('click', async () => {
+                    concluir.disabled = true;
+                    try {
+                        await window.EstudaJaSession.togglePlan(meta.id);
+                        renderizarMetas(await window.EstudaJaSession.loadPlans());
+                        setStatus(statusMetas, 'Meta atualizada.', 'sucesso');
+                    } catch (error) {
+                        setStatus(statusMetas, error.message, 'erro');
+                        concluir.disabled = false;
+                    }
+                });
+
+                const excluir = document.createElement('button');
+                excluir.type = 'button';
+                excluir.className = 'botao-meta remover';
+                excluir.textContent = 'Excluir';
+                excluir.setAttribute('aria-label', `Excluir meta: ${meta.title}`);
+                excluir.addEventListener('click', async () => {
+                    if (!window.confirm(`Excluir a meta “${meta.title}”?`)) return;
+                    excluir.disabled = true;
+                    try {
+                        await window.EstudaJaSession.deletePlan(meta.id);
+                        renderizarMetas(await window.EstudaJaSession.loadPlans());
+                        setStatus(statusMetas, 'Meta excluída.', 'sucesso');
+                    } catch (error) {
+                        setStatus(statusMetas, error.message, 'erro');
+                        excluir.disabled = false;
+                    }
+                });
+                acoes.append(concluir, excluir);
+                linha.append(informacao, acoes);
+                listaMetas.append(linha);
+            });
+        }
+
+        async function carregarAprendizagem() {
+            try {
+                const [progresso, conteudos, xpData, metas] = await Promise.all([
+                    window.EstudaJaSession.loadProgress(),
+                    window.EstudaJaSession.loadContent(),
+                    window.EstudaJaSession.loadQuizXp(),
+                    window.EstudaJaSession.loadPlans()
+                ]);
+                atualizarNivel(xpData.total_xp);
+                atualizarConquistas(progresso, conteudos, xpData);
+                renderizarHistoricoXp(xpData, conteudos);
+                renderizarMetas(metas);
+                setStatus(statusNivel, '', '');
+                setStatus(statusMetas, '', '');
+            } catch (error) {
+                setStatus(statusNivel, error.message, 'erro');
+                listaHistoricoXp.replaceChildren();
+                const erroHistorico = document.createElement('p');
+                erroHistorico.className = 'metas-vazio';
+                erroHistorico.textContent = 'Não foi possível carregar seu histórico de XP.';
+                listaHistoricoXp.append(erroHistorico);
+                listaMetas.replaceChildren();
+                const aviso = document.createElement('p');
+                aviso.className = 'metas-vazio';
+                aviso.textContent = 'Não foi possível carregar suas metas. Entre na sua conta e tente novamente.';
+                listaMetas.append(aviso);
+            }
+        }
+
+        prazoMeta.min = dataLocalISO();
+        prazoMeta.value = dataLocalISO();
+        formMeta.addEventListener('submit', async event => {
+            event.preventDefault();
+            const botao = formMeta.querySelector('button[type="submit"]');
+            botao.disabled = true;
+            setStatus(statusMetas, 'Salvando sua meta...', '');
+            try {
+                await window.EstudaJaSession.savePlan(tituloMeta.value.trim(), prazoMeta.value);
+                formMeta.reset();
+                prazoMeta.min = dataLocalISO();
+                prazoMeta.value = dataLocalISO();
+                renderizarMetas(await window.EstudaJaSession.loadPlans());
+                setStatus(statusMetas, 'Meta salva na sua conta.', 'sucesso');
+            } catch (error) {
+                setStatus(statusMetas, error.message, 'erro');
+            } finally {
+                botao.disabled = false;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', carregarAprendizagem, { once: true });
+    })();
+</script>
 
 </body>
 

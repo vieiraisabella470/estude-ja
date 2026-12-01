@@ -1,0 +1,160 @@
+[
+  {
+    "title": "Português — Leitura e linguagem",
+    "subject": "Português",
+    "description": "Interpretação, gêneros textuais, variação linguística e argumentação.",
+    "questions": [
+      {"prompt":"Em uma sociedade conectada, a informação circula em velocidade cada vez maior. Entretanto, ter acesso a muitas informações não significa, necessariamente, compreender os acontecimentos. É preciso desenvolver a capacidade de analisar, comparar e questionar aquilo que se lê. Qual é a ideia principal?","options":["O acesso à internet garante o conhecimento sobre os acontecimentos.","A velocidade da informação impede completamente a comunicação.","O excesso de informações torna desnecessária a análise crítica.","A compreensão depende também da capacidade de avaliar as informações recebidas.","A sociedade atual deixou de utilizar fontes de informação tradicionais."],"answer":3},
+      {"prompt":"Uma campanha publicitária apresenta a imagem de uma torneira pingando e a frase: “Cada gota conta. Economize água!” Qual é a principal finalidade desse texto?","options":["Narrar uma situação cotidiana.","Informar sobre o funcionamento de uma torneira.","Convencer o leitor a adotar uma atitude consciente.","Apresentar dados científicos sobre a água.","Descrever as características de um equipamento."],"answer":2},
+      {"prompt":"Em uma conversa informal, um personagem diz “a gente vai resolver isso rapidinho”. Em um documento oficial, a mesma ideia poderia ser expressa como “nós resolveremos essa questão em breve”. Essa diferença demonstra que:","options":["A linguagem informal é sempre incorreta.","A língua apresenta diferentes formas de uso conforme a situação comunicativa.","A linguagem formal deve ser utilizada em todas as situações.","As expressões populares não possuem significado.","A língua portuguesa não sofre mudanças ao longo do tempo."],"answer":1},
+      {"prompt":"Em uma campanha de vacinação, aparece a mensagem “Vacine-se! Proteja você e todos ao seu redor.” Qual é a função da linguagem predominante?","options":["Emotiva.","Poética.","Metalinguística.","Referencial.","Conativa ou apelativa."],"answer":4},
+      {"prompt":"Um artigo defende a ampliação das áreas verdes nas cidades e argumenta que árvores reduzem a temperatura, melhoram o ar e oferecem espaços de convivência. Qual estratégia argumentativa é utilizada principalmente?","options":["Apresentar benefícios para sustentar seu posicionamento.","Contar uma história fictícia para entreter o leitor.","Criticar exclusivamente o comportamento dos moradores.","Apresentar uma sequência de acontecimentos históricos.","Utilizar palavras sem relação com o tema discutido."],"answer":0}
+    ]
+  },
+  {
+    "title": "Literatura — Escolas literárias brasileiras",
+    "subject": "Literatura",
+    "description": "Modernismo, Romantismo e Realismo na literatura brasileira.",
+    "questions": [
+      {"prompt":"A primeira fase do Modernismo brasileiro, iniciada em 1922, buscava romper com padrões tradicionais. Qual característica se destaca?","options":["A valorização exclusiva dos modelos clássicos europeus.","O retorno obrigatório às formas poéticas medievais.","A linguagem rígida e a ausência de experimentação.","A liberdade formal, a linguagem coloquial e a valorização da cultura nacional.","A rejeição de temas relacionados à realidade brasileira."],"answer":3},
+      {"prompt":"Na primeira geração do Romantismo brasileiro, poemas valorizavam a natureza, a pátria e a figura idealizada do indígena. Essa característica está relacionada ao:","options":["Pessimismo científico.","Nacionalismo e idealização da identidade brasileira.","Realismo psicológico.","Determinismo social.","Naturalismo urbano."],"answer":1},
+      {"prompt":"O Realismo brasileiro, representado por autores como Machado de Assis, caracteriza-se principalmente por:","options":["Idealizar os relacionamentos amorosos.","Valorizar heróis nacionais sem contradições.","Retratar criticamente a sociedade e analisar o comportamento humano.","Apresentar exclusivamente elementos sobrenaturais.","Defender a fuga da realidade por meio da fantasia."],"answer":2}
+    ]
+  },
+  {
+    "title": "Inglês — Reading and vocabulary",
+    "subject": "Inglês",
+    "description": "Interpretação de textos e vocabulário em inglês.",
+    "questions": [
+      {"prompt":"Leia: “Technology has changed the way people communicate. Messages can be sent instantly, allowing people from different parts of the world to stay connected.” De acordo com o texto, a tecnologia:","options":["Impede a comunicação entre pessoas distantes.","Tornou a comunicação mais lenta.","Substituiu completamente todas as formas de comunicação.","Facilita o contato entre pessoas de diferentes lugares.","Reduziu o acesso à informação."],"answer":3},
+      {"prompt":"Na frase “Small actions can make a big difference in protecting the environment”, a expressão “make a big difference” significa, no contexto:","options":["Causar um impacto significativo.","Criar uma dificuldade inesperada.","Evitar qualquer tipo de mudança.","Fazer uma comparação sem importância.","Impedir uma ação coletiva."],"answer":0}
+    ]
+  },
+  {
+    "title": "Espanhol — Lectura y vocabulario",
+    "subject": "Espanhol",
+    "description": "Interpretação de texto e vocabulário em espanhol.",
+    "questions": [
+      {"prompt":"Leia: “El agua es un recurso fundamental para la vida. Sin embargo, millones de personas todavía no tienen acceso al agua potable. Por eso, es necesario evitar el desperdicio y promover el consumo responsable.” Qual é o objetivo do texto?","options":["Incentivar o consumo exagerado de água.","Apresentar os benefícios da água engarrafada.","Alertar sobre a importância do uso consciente da água.","Defender a privatização dos recursos naturais.","Explicar como funciona o tratamento industrial da água."],"answer":2},
+      {"prompt":"Em espanhol, a palavra “embarazada” significa:","options":["Envergonhada.","Grávida.","Cansada.","Preocupada.","Irritada."],"answer":1}
+    ]
+  },
+  {
+    "title": "Artes — Modernismo e arte urbana",
+    "subject": "Artes",
+    "description": "Modernismo brasileiro, grafite e expressão social.",
+    "questions": [
+      {"prompt":"O movimento modernista brasileiro, fortalecido a partir da Semana de Arte Moderna de 1922, buscou:","options":["Reproduzir fielmente os padrões artísticos europeus.","Eliminar manifestações culturais populares.","Retomar exclusivamente a arte medieval.","Impedir a experimentação artística.","Romper com padrões tradicionais e valorizar a identidade cultural brasileira."],"answer":4},
+      {"prompt":"O grafite está presente em espaços urbanos e pode abordar questões sociais, políticas e culturais. Nesse contexto, pode ser compreendido como:","options":["Uma forma de expressão artística e crítica social.","Uma manifestação exclusivamente comercial.","Uma técnica utilizada apenas em museus.","Uma atividade sem relação com a cultura urbana.","Uma forma de arte que não transmite mensagens."],"answer":0}
+    ]
+  },
+  {
+    "title": "Educação Física — Saúde e atividade física",
+    "subject": "Educação Física",
+    "description": "Benefícios da atividade física para a saúde e qualidade de vida.",
+    "questions": [
+      {"prompt":"A prática regular de atividades físicas contribui para prevenir doenças e melhorar a qualidade de vida. Entre seus benefícios, destaca-se:","options":["O aumento do sedentarismo.","A redução permanente da capacidade respiratória.","O enfraquecimento do sistema cardiovascular.","A melhora do condicionamento físico e da saúde cardiovascular.","A eliminação da necessidade de uma alimentação equilibrada."],"answer":3}
+    ]
+  },
+  {
+    "title": "História — Brasil e conflitos mundiais",
+    "subject": "História",
+    "description": "Brasil Colônia, pós-abolição, Primeira República e Segunda Guerra Mundial.",
+    "questions": [
+      {"prompt":"No período colonial, a economia brasileira era marcada pela produção agrícola voltada à exportação, especialmente nos engenhos de açúcar. Esse modelo caracterizava-se por:","options":["Pequena propriedade e produção destinada ao mercado interno.","Grande propriedade, monocultura e utilização de mão de obra escravizada.","Industrialização e trabalho assalariado predominante.","Produção diversificada e ausência de comércio externo.","Distribuição igualitária das terras entre os trabalhadores."],"answer":1},
+      {"prompt":"Após a abolição da escravidão, em 1888, a população negra continuou enfrentando dificuldades sociais e econômicas. Uma razão para isso foi:","options":["A distribuição imediata de terras para todos os libertos.","A garantia de emprego e moradia pelo governo imperial.","A ausência de políticas amplas de inclusão social e econômica.","A proibição da participação dos imigrantes na economia.","A eliminação imediata das desigualdades raciais."],"answer":2},
+      {"prompt":"Durante a Primeira República, a política do café com leite estava relacionada:","options":["À alternância de influência política entre as oligarquias de São Paulo e Minas Gerais.","À participação igualitária de todos os estados nas decisões nacionais.","À distribuição de terras para os trabalhadores rurais.","Ao fortalecimento dos sindicatos urbanos.","À implantação do voto feminino no país."],"answer":0},
+      {"prompt":"Uma das principais consequências da Segunda Guerra Mundial (1939–1945) foi:","options":["O fortalecimento definitivo dos impérios coloniais europeus.","O fim das disputas ideológicas internacionais.","A extinção das organizações internacionais.","A divisão do mundo em dois grandes blocos de influência, liderados por Estados Unidos e União Soviética.","O desaparecimento das armas nucleares."],"answer":3}
+    ]
+  },
+  {
+    "title": "Geografia — Ambiente, cidades e globalização",
+    "subject": "Geografia",
+    "description": "Desmatamento, urbanização, globalização e ilhas de calor.",
+    "questions": [
+      {"prompt":"O desmatamento de grandes áreas florestais pode provocar alterações ambientais além da região desmatada. Uma consequência é:","options":["O aumento permanente da biodiversidade.","A redução da erosão do solo em todas as áreas.","A alteração do ciclo da água e dos regimes de chuva.","A eliminação do efeito estufa.","A diminuição da emissão de gases na atmosfera."],"answer":2},
+      {"prompt":"O crescimento acelerado das cidades brasileiras no século XX ocorreu sem que a infraestrutura acompanhasse completamente esse processo. Uma consequência é:","options":["A distribuição equilibrada de serviços públicos.","A formação de áreas periféricas com infraestrutura insuficiente.","A eliminação dos problemas de mobilidade urbana.","A redução das desigualdades socioespaciais.","O desaparecimento das ocupações irregulares."],"answer":1},
+      {"prompt":"A globalização intensificou a circulação de mercadorias, capitais, informações e pessoas entre países. Uma característica desse processo é:","options":["O isolamento econômico dos países.","O desaparecimento das empresas multinacionais.","A redução das trocas culturais internacionais.","A interrupção dos fluxos financeiros.","A ampliação da integração econômica e tecnológica entre diferentes regiões."],"answer":4},
+      {"prompt":"O fenômeno conhecido como ilha de calor ocorre principalmente em grandes centros urbanos e está associado:","options":["À concentração de construções, asfalto e pouca vegetação.","À presença exclusiva de áreas rurais.","À diminuição da circulação de veículos.","Ao aumento da cobertura vegetal nas cidades.","À redução da absorção de energia pelas superfícies urbanas."],"answer":0}
+    ]
+  },
+  {
+    "title": "Sociologia — Cultura, cidadania e trabalho",
+    "subject": "Sociologia",
+    "description": "Cultura, desigualdade social, cidadania e divisão do trabalho.",
+    "questions": [
+      {"prompt":"A cultura é formada por valores, costumes, crenças, conhecimentos e práticas compartilhados por grupos sociais. É correto afirmar que:","options":["A cultura é determinada exclusivamente pela genética.","Todas as sociedades possuem exatamente os mesmos costumes.","A cultura é aprendida e transmitida socialmente.","As manifestações culturais não sofrem transformações.","Apenas sociedades industrializadas possuem cultura."],"answer":2},
+      {"prompt":"A desigualdade social envolve distribuição desigual de renda, oportunidades e acesso a serviços básicos. Uma medida que pode contribuir para reduzi-la é:","options":["Restringir o acesso da população à educação.","Ampliar o acesso à educação e às políticas de proteção social.","Reduzir os investimentos em saúde pública.","Concentrar os recursos econômicos em pequenos grupos.","Eliminar os programas de assistência social."],"answer":1},
+      {"prompt":"A cidadania envolve direitos e deveres que permitem a participação na sociedade. Um exemplo de seu exercício é:","options":["Impedir a participação política da população.","Desrespeitar as leis e os direitos coletivos.","Evitar qualquer participação nas decisões públicas.","Participar de eleições e acompanhar as ações do poder público.","Restringir os direitos civis a determinados grupos."],"answer":3},
+      {"prompt":"A divisão social do trabalho distribui diferentes atividades e funções entre os indivíduos. Esse processo contribui para:","options":["A especialização das atividades produtivas e a interdependência entre trabalhadores.","O desaparecimento de todas as profissões.","A eliminação das relações econômicas.","A independência completa entre os setores produtivos.","A ausência de diferenças nas funções sociais."],"answer":0}
+    ]
+  },
+  {
+    "title": "Filosofia — Ética, política e Iluminismo",
+    "subject": "Filosofia",
+    "description": "Ética filosófica, pensamento de Hobbes e ideias iluministas.",
+    "questions": [
+      {"prompt":"A ética filosófica investiga princípios que orientam as ações humanas e critérios para avaliar o certo e o errado. Nesse sentido, busca:","options":["Determinar que todos tenham opiniões idênticas.","Eliminar a necessidade de reflexão sobre as ações.","Substituir todas as leis por costumes individuais.","Impedir questionamentos sobre os valores sociais.","Refletir sobre os valores e fundamentos das ações humanas."],"answer":4},
+      {"prompt":"Para Thomas Hobbes, o Estado surge como forma de evitar conflitos e garantir segurança. Nessa perspectiva, sua criação está relacionada:","options":["À ausência de qualquer autoridade política.","À necessidade de estabelecer uma autoridade capaz de manter a ordem social.","À eliminação de todas as regras coletivas.","À defesa de que os indivíduos nunca entram em conflito.","À rejeição de qualquer forma de organização social."],"answer":1},
+      {"prompt":"O Iluminismo, movimento intelectual do século XVIII, valorizava a razão e questionava estruturas tradicionais de poder. Entre suas ideias, destaca-se:","options":["A defesa do poder absoluto dos monarcas.","A rejeição da ciência e do pensamento racional.","A valorização da razão, da liberdade e dos direitos individuais.","A manutenção dos privilégios hereditários como princípio universal.","A proibição da circulação de ideias políticas."],"answer":2}
+    ]
+  },
+  {
+    "title": "Biologia — Ecologia, genética e saúde",
+    "subject": "Biologia",
+    "description": "Relações ecológicas, genética, fisiologia e imunização.",
+    "questions": [
+      {"prompt":"Em uma cadeia alimentar, plantas são consumidas por gafanhotos, que servem de alimento para sapos, consumidos por cobras. Nessa cadeia, os gafanhotos são:","options":["Produtores.","Consumidores primários.","Consumidores secundários.","Decompositores.","Consumidores terciários."],"answer":1},
+      {"prompt":"Aves alimentam-se de carrapatos no corpo de grandes mamíferos. As aves obtêm alimento e os mamíferos têm seus parasitas removidos. Essa relação é um exemplo de:","options":["Competição.","Predatismo.","Parasitismo.","Protocooperação.","Amensalismo."],"answer":3},
+      {"prompt":"Em uma espécie, sementes amarelas (A) são dominantes sobre verdes (a). Qual é a probabilidade de sementes verdes no cruzamento Aa × Aa?","options":["25%.","50%.","75%.","100%.","0%."],"answer":0},
+      {"prompt":"Qual estrutura impulsiona o sangue pelos vasos sanguíneos no sistema circulatório humano?","options":["Pulmão.","Fígado.","Estômago.","Rim.","Coração."],"answer":4},
+      {"prompt":"As vacinas ajudam o sistema imunológico a reconhecer agentes causadores de doenças porque:","options":["Eliminam todos os microrganismos presentes no ambiente.","Substituem permanentemente os glóbulos brancos.","Estimulam a formação de uma resposta imunológica e de memória.","Impedem a produção de anticorpos.","Atuam exclusivamente contra doenças bacterianas."],"answer":2}
+    ]
+  },
+  {
+    "title": "Química — Reações, soluções e misturas",
+    "subject": "Química",
+    "description": "Estequiometria, química orgânica, concentração, pH e separação de misturas.",
+    "questions": [
+      {"prompt":"Na combustão completa do metano, CH₄ + 2O₂ → CO₂ + 2H₂O. Quantos mols de dióxido de carbono são produzidos pela combustão de 1 mol de metano?","options":["2 mol.","1 mol.","3 mol.","4 mol.","0,5 mol."],"answer":1},
+      {"prompt":"Os hidrocarbonetos são compostos orgânicos formados exclusivamente por:","options":["Carbono e oxigênio.","Hidrogênio e oxigênio.","Carbono e nitrogênio.","Carbono e hidrogênio.","Hidrogênio e enxofre."],"answer":3},
+      {"prompt":"Uma solução contém 20 g de sal em volume final de 2 litros. Qual é sua concentração comum?","options":["10 g/L.","20 g/L.","40 g/L.","5 g/L.","2 g/L."],"answer":0},
+      {"prompt":"Uma solução tem pH 3 e outra tem pH 6. Em relação à acidez, é correto afirmar:","options":["A solução de pH 6 é mais ácida.","As duas soluções possuem a mesma acidez.","A solução de pH 3 é mais ácida.","A solução de pH 3 é neutra.","A solução de pH 6 é necessariamente básica."],"answer":2},
+      {"prompt":"Para separar de maneira simples uma mistura de água e areia, pode-se utilizar:","options":["Destilação fracionada.","Filtração.","Cromatografia.","Fusão.","Sublimação."],"answer":1}
+    ]
+  },
+  {
+    "title": "Física — Mecânica, energia e eletricidade",
+    "subject": "Física",
+    "description": "Velocidade média, leis de Newton, energia, eletricidade e consumo.",
+    "questions": [
+      {"prompt":"Um automóvel percorre 180 km em 3 horas. Qual é sua velocidade média?","options":["30 km/h.","45 km/h.","50 km/h.","60 km/h.","90 km/h."],"answer":3},
+      {"prompt":"Um corpo de 5 kg sofre força resultante de 20 N. Desprezando outras forças, qual é sua aceleração?","options":["4 m/s².","5 m/s².","10 m/s².","15 m/s².","25 m/s²."],"answer":0},
+      {"prompt":"Ao subir uma caixa até uma plataforma, ela ganha energia devido ao aumento de altura. Essa energia é chamada:","options":["Energia nuclear.","Energia sonora.","Energia potencial gravitacional.","Energia elétrica.","Energia química."],"answer":2},
+      {"prompt":"Um aparelho com resistência de 10 Ω é ligado a uma tensão de 20 V. Pela Lei de Ohm, qual corrente o percorre?","options":["0,5 A.","1 A.","1,5 A.","4 A.","2 A."],"answer":4},
+      {"prompt":"Um chuveiro de 5 000 W funciona durante 30 minutos por dia. Qual energia elétrica ele consome diariamente?","options":["0,5 kWh.","2,5 kWh.","5 kWh.","10 kWh.","15 kWh."],"answer":1}
+    ]
+  },
+  {
+    "title": "Matemática — Desafio com 15 questões",
+    "subject": "Matemática",
+    "description": "Matemática básica, porcentagem, proporção, estatística, geometria, juros, probabilidade, funções e escala.",
+    "questions": [
+      {"prompt":"Uma loja vende um produto por R$ 240,00. Um cliente compra três unidades e paga com R$ 1.000,00. Qual troco recebe?","options":["R$ 180,00.","R$ 240,00.","R$ 260,00.","R$ 280,00.","R$ 320,00."],"answer":3},
+      {"prompt":"Uma camiseta custa R$ 120,00 e recebe desconto de 25%. Qual será o preço final?","options":["R$ 80,00.","R$ 90,00.","R$ 95,00.","R$ 100,00.","R$ 105,00."],"answer":1},
+      {"prompt":"Uma receita usa 2 xícaras de farinha para 8 porções. Mantida a proporção, quantas xícaras são necessárias para 20 porções?","options":["3.","4.","4,5.","5.","6."],"answer":3},
+      {"prompt":"Uma máquina produz 120 peças em 4 horas, no mesmo ritmo. Quantas peças produzirá em 10 horas?","options":["240.","260.","280.","300.","320."],"answer":3},
+      {"prompt":"As notas em cinco avaliações foram 6, 7, 8, 9 e 10. Qual é a média aritmética?","options":["7.","8.","8,5.","9.","10."],"answer":1},
+      {"prompt":"Considere os valores em ordem crescente: 3, 5, 7, 8, 10, 12, 15. Qual é a mediana?","options":["5.","7.","8.","10.","12."],"answer":2},
+      {"prompt":"Um terreno retangular tem 12 metros de comprimento e 8 metros de largura. Qual é sua área?","options":["20 m².","40 m².","48 m².","80 m².","96 m²."],"answer":4},
+      {"prompt":"Uma praça quadrada tem lados de 15 metros. Qual é seu perímetro?","options":["30 metros.","45 metros.","50 metros.","60 metros.","75 metros."],"answer":3},
+      {"prompt":"Uma caixa em formato de paralelepípedo mede 4 cm de largura, 5 cm de comprimento e 3 cm de altura. Qual é seu volume?","options":["12 cm³.","20 cm³.","40 cm³.","50 cm³.","60 cm³."],"answer":4},
+      {"prompt":"Uma escada está apoiada em uma parede. Sua base fica a 3 m da parede e alcança 4 m de altura. Qual é o comprimento da escada?","options":["5 metros.","6 metros.","7 metros.","8 metros.","9 metros."],"answer":0},
+      {"prompt":"Uma pessoa investe R$ 1.000,00 a juros simples de 2% ao mês durante 5 meses. Quanto recebe de juros?","options":["R$ 50,00.","R$ 100,00.","R$ 150,00.","R$ 200,00.","R$ 250,00."],"answer":1},
+      {"prompt":"Uma caixa contém 5 bolas vermelhas, 3 azuis e 2 verdes. Qual é a probabilidade de retirar uma bola azul?","options":["10%.","20%.","30%.","40%.","50%."],"answer":2},
+      {"prompt":"Uma empresa cobra taxa fixa de R$ 5,00 mais R$ 2,00 por quilômetro. Se x representa os quilômetros, qual expressão representa o valor total?","options":["f(x)=5x+2","f(x)=2x+5","f(x)=7x","f(x)=5x-2","f(x)=2x-5"],"answer":1},
+      {"prompt":"Em um mapa, a distância entre duas cidades é 4 cm e a escala é 1:500.000. Qual é a distância real?","options":["2 km.","5 km.","10 km.","15 km.","20 km."],"answer":4},
+      {"prompt":"Uma pesquisa identificou que 40% de 500 estudantes usam ônibus para chegar às aulas. Quantos estudantes são?","options":["100.","150.","180.","200.","250."],"answer":3}
+    ]
+  }
+]
